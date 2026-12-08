@@ -1,0 +1,112 @@
+/* ==========================================================================
+   Hash · tokens de marca v1.0 (2026)
+   Importa este archivo una vez, antes de tus estilos.
+   Tema claro por defecto; tema oscuro con <html data-theme="oscuro">.
+   Fuentes (agrégalo en el <head>):
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+   ========================================================================== */
+
+:root {
+  /* --- Colores de marca (del logo) ------------------------------------- */
+  --hash-negro-frac: #000000;      /* logo, titulares, texto */
+  --hash-amarillo-pico: #FFC205;   /* pico del logo, botón principal, datos clave */
+  --hash-blanco-pechera: #FFFFFF;  /* fondos, logo en negativo */
+  --hash-noche-polar: #0E1116;     /* fondo oscuro en pantalla */
+
+  /* --- Neutros ---------------------------------------------------------- */
+  --hash-grafito: #262B33;         /* tarjetas en oscuro */
+  --hash-acero: #5A6371;           /* texto suave sobre claro (6.1:1 sobre blanco) */
+  --hash-plata: #98A1AE;           /* texto suave sobre oscuro (7.2:1 sobre Noche Polar) */
+  --hash-niebla: #C9CFD8;          /* líneas y bordes */
+  --hash-hielo: #F1F3F6;           /* fondo claro principal */
+
+  /* --- Estados (solo pantalla, siempre con ícono y palabra) ------------- */
+  --hash-glaciar: #2563EB;         /* enlaces e info   · 5.2:1 sobre blanco */
+  --hash-aurora: #0A7D69;          /* éxito            · 5.1:1 sobre blanco */
+  --hash-ambar: #8A6200;           /* aviso, y amarillo como texto sobre claro · 5.5:1 */
+  --hash-coral: #C93A1F;           /* error            · 5.1:1 sobre blanco */
+
+  /* Variantes de estado para fondos oscuros (extensión del manual) */
+  --hash-glaciar-claro: #7AA2FF;   /* 7.6:1 sobre Noche Polar */
+  --hash-aurora-claro: #3FD9BC;    /* 10.7:1 sobre Noche Polar */
+  --hash-coral-claro: #FF7A5C;     /* 7.4:1 sobre Noche Polar */
+
+  /* --- Tokens de uso: tema claro ---------------------------------------- */
+  --color-fondo: var(--hash-hielo);
+  --color-superficie: var(--hash-blanco-pechera);
+  --color-superficie-invertida: var(--hash-negro-frac);
+  --color-texto: var(--hash-noche-polar);
+  --color-texto-fuerte: var(--hash-negro-frac);
+  --color-texto-suave: var(--hash-acero);
+  --color-borde: var(--hash-niebla);
+  --color-primario: var(--hash-amarillo-pico);       /* fondo del botón principal */
+  --color-sobre-primario: var(--hash-negro-frac);    /* texto sobre amarillo */
+  --color-secundario: var(--hash-negro-frac);
+  --color-sobre-secundario: var(--hash-blanco-pechera);
+  --color-acento-texto: var(--hash-ambar);           /* nunca amarillo como texto sobre claro */
+  --color-enlace: var(--hash-glaciar);
+  --color-exito: var(--hash-aurora);
+  --color-aviso: var(--hash-ambar);
+  --color-error: var(--hash-coral);
+  --color-info: var(--hash-glaciar);
+
+  /* --- Tipografía ------------------------------------------------------- */
+  --font-titulos: 'Sora', system-ui, sans-serif;
+  --font-texto: 'Manrope', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --text-display: 3.5rem;    /* 56px · Sora 600 · interlineado 1.08 */
+  --text-titulo-1: 2.5rem;   /* 40px · Sora 600 · 1.1 */
+  --text-titulo-2: 1.75rem;  /* 28px · Sora 600 · 1.15 */
+  --text-titulo-3: 1.375rem; /* 22px · Sora 600 · 1.2 */
+  --text-entradilla: 1.125rem; /* 18px · Manrope 400 · 1.6 */
+  --text-cuerpo: 1rem;       /* 16px · Manrope 400 · 1.6 */
+  --text-pequeno: 0.875rem;  /* 14px · Manrope 500 · 1.55 */
+  --text-etiqueta: 0.75rem;  /* 12px · JetBrains Mono 500 · mayúsculas · tracking 0.14em */
+
+  --tracking-titulos: -0.02em;
+  --tracking-etiqueta: 0.14em;
+
+  /* --- Formas y espacios ------------------------------------------------ */
+  --radio-sm: 8px;
+  --radio-md: 14px;       /* tarjetas */
+  --radio-lg: 22px;       /* ícono de app, paneles grandes */
+  --radio-pill: 999px;    /* botones y etiquetas */
+  --linea: 1.5px;         /* bordes y separadores */
+
+  --espacio-1: 4px;
+  --espacio-2: 8px;
+  --espacio-3: 12px;
+  --espacio-4: 16px;
+  --espacio-5: 20px;
+  --espacio-6: 24px;
+  --espacio-8: 32px;
+  --espacio-10: 40px;
+  --espacio-12: 48px;
+  --espacio-16: 64px;
+  --espacio-20: 80px;
+  --espacio-24: 96px;
+}
+
+/* --- Tema oscuro ------------------------------------------------------- */
+[data-theme="oscuro"] {
+  --color-fondo: var(--hash-noche-polar);
+  --color-superficie: var(--hash-grafito);
+  --color-superficie-invertida: var(--hash-blanco-pechera);
+  --color-texto: var(--hash-blanco-pechera);
+  --color-texto-fuerte: var(--hash-blanco-pechera);
+  --color-texto-suave: var(--hash-plata);
+  --color-borde: var(--hash-grafito);
+  --color-primario: var(--hash-amarillo-pico);
+  --color-sobre-primario: var(--hash-negro-frac);
+  --color-secundario: var(--hash-blanco-pechera);
+  --color-sobre-secundario: var(--hash-negro-frac);
+  --color-acento-texto: var(--hash-amarillo-pico);   /* 11.7:1 sobre Noche Polar */
+  --color-enlace: var(--hash-glaciar-claro);
+  --color-exito: var(--hash-aurora-claro);
+  --color-aviso: var(--hash-amarillo-pico);
+  --color-error: var(--hash-coral-claro);
+  --color-info: var(--hash-glaciar-claro);
+}

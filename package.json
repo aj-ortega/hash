@@ -1,0 +1,11 @@
+{
+  "name": "hash-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Página de presentación de Hash · Tecnología de etiqueta",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run server.js",
+    "start": "bun run server.js"
+  }
+}

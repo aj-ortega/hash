@@ -1,0 +1,362 @@
+{
+  "$description": "Hash · tokens de marca v1.0 (2026). Formato Design Tokens (W3C DTCG).",
+  "color": {
+    "marca": {
+      "negro-frac": {
+        "$type": "color",
+        "$value": "#000000",
+        "$description": "Logo, titulares y texto. CMYK 0 0 0 100; fondos grandes 60 40 40 100."
+      },
+      "amarillo-pico": {
+        "$type": "color",
+        "$value": "#FFC205",
+        "$description": "Pico del logo, botón principal y datos clave. RGB 255 194 5 · CMYK 0 24 98 0 (aprox.). Nunca como texto sobre fondo claro."
+      },
+      "blanco-pechera": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$description": "Fondos y logo en negativo."
+      },
+      "noche-polar": {
+        "$type": "color",
+        "$value": "#0E1116",
+        "$description": "Fondo oscuro en pantalla. RGB 14 17 22 · CMYK 36 23 0 91 (aprox.)."
+      }
+    },
+    "neutro": {
+      "grafito": {
+        "$type": "color",
+        "$value": "#262B33",
+        "$description": "Tarjetas en modo oscuro."
+      },
+      "acero": {
+        "$type": "color",
+        "$value": "#5A6371",
+        "$description": "Texto suave sobre claro (6.1:1 sobre blanco)."
+      },
+      "plata": {
+        "$type": "color",
+        "$value": "#98A1AE",
+        "$description": "Texto suave sobre oscuro (7.2:1 sobre Noche Polar)."
+      },
+      "niebla": {
+        "$type": "color",
+        "$value": "#C9CFD8",
+        "$description": "Líneas y bordes."
+      },
+      "hielo": {
+        "$type": "color",
+        "$value": "#F1F3F6",
+        "$description": "Fondo claro principal."
+      }
+    },
+    "estado": {
+      "glaciar": {
+        "$type": "color",
+        "$value": "#2563EB",
+        "$description": "Enlaces e info (5.2:1 sobre blanco)."
+      },
+      "aurora": {
+        "$type": "color",
+        "$value": "#0A7D69",
+        "$description": "Éxito (5.1:1 sobre blanco)."
+      },
+      "ambar": {
+        "$type": "color",
+        "$value": "#8A6200",
+        "$description": "Aviso; también el amarillo como texto sobre claro (5.5:1)."
+      },
+      "coral": {
+        "$type": "color",
+        "$value": "#C93A1F",
+        "$description": "Error (5.1:1 sobre blanco)."
+      },
+      "glaciar-claro": {
+        "$type": "color",
+        "$value": "#7AA2FF",
+        "$description": "Enlaces e info sobre oscuro (extensión del manual)."
+      },
+      "aurora-claro": {
+        "$type": "color",
+        "$value": "#3FD9BC",
+        "$description": "Éxito sobre oscuro (extensión del manual)."
+      },
+      "coral-claro": {
+        "$type": "color",
+        "$value": "#FF7A5C",
+        "$description": "Error sobre oscuro (extensión del manual)."
+      }
+    }
+  },
+  "tema": {
+    "claro": {
+      "fondo": {
+        "$type": "color",
+        "$value": "{color.neutro.hielo}",
+        "$description": "Fondo de página."
+      },
+      "superficie": {
+        "$type": "color",
+        "$value": "{color.marca.blanco-pechera}",
+        "$description": "Tarjetas y paneles."
+      },
+      "texto": {
+        "$type": "color",
+        "$value": "{color.marca.noche-polar}",
+        "$description": "Texto principal."
+      },
+      "texto-suave": {
+        "$type": "color",
+        "$value": "{color.neutro.acero}",
+        "$description": "Texto secundario."
+      },
+      "borde": {
+        "$type": "color",
+        "$value": "{color.neutro.niebla}",
+        "$description": "Bordes."
+      },
+      "primario": {
+        "$type": "color",
+        "$value": "{color.marca.amarillo-pico}",
+        "$description": "Fondo del botón principal; texto encima en Negro Frac."
+      },
+      "acento-texto": {
+        "$type": "color",
+        "$value": "{color.estado.ambar}",
+        "$description": "Acento cuando va como texto."
+      },
+      "enlace": {
+        "$type": "color",
+        "$value": "{color.estado.glaciar}",
+        "$description": "Enlaces."
+      }
+    },
+    "oscuro": {
+      "fondo": {
+        "$type": "color",
+        "$value": "{color.marca.noche-polar}",
+        "$description": "Fondo de página."
+      },
+      "superficie": {
+        "$type": "color",
+        "$value": "{color.neutro.grafito}",
+        "$description": "Tarjetas y paneles."
+      },
+      "texto": {
+        "$type": "color",
+        "$value": "{color.marca.blanco-pechera}",
+        "$description": "Texto principal."
+      },
+      "texto-suave": {
+        "$type": "color",
+        "$value": "{color.neutro.plata}",
+        "$description": "Texto secundario."
+      },
+      "borde": {
+        "$type": "color",
+        "$value": "{color.neutro.grafito}",
+        "$description": "Bordes."
+      },
+      "primario": {
+        "$type": "color",
+        "$value": "{color.marca.amarillo-pico}",
+        "$description": "Fondo del botón principal; texto encima en Negro Frac."
+      },
+      "acento-texto": {
+        "$type": "color",
+        "$value": "{color.marca.amarillo-pico}",
+        "$description": "Acento como texto (11.7:1)."
+      },
+      "enlace": {
+        "$type": "color",
+        "$value": "{color.estado.glaciar-claro}",
+        "$description": "Enlaces."
+      }
+    }
+  },
+  "fuente": {
+    "titulos": {
+      "$type": "fontFamily",
+      "$value": [
+        "Sora",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "texto": {
+      "$type": "fontFamily",
+      "$value": [
+        "Manrope",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": [
+        "JetBrains Mono",
+        "ui-monospace",
+        "monospace"
+      ]
+    }
+  },
+  "tipografia": {
+    "display": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fuente.titulos}",
+        "fontWeight": 600,
+        "fontSize": "56px",
+        "lineHeight": 1.08,
+        "letterSpacing": "-0.02em"
+      }
+    },
+    "titulo-1": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fuente.titulos}",
+        "fontWeight": 600,
+        "fontSize": "40px",
+        "lineHeight": 1.1,
+        "letterSpacing": "-0.02em"
+      }
+    },
+    "titulo-2": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fuente.titulos}",
+        "fontWeight": 600,
+        "fontSize": "28px",
+        "lineHeight": 1.15,
+        "letterSpacing": "-0.01em"
+      }
+    },
+    "titulo-3": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fuente.titulos}",
+        "fontWeight": 600,
+        "fontSize": "22px",
+        "lineHeight": 1.2,
+        "letterSpacing": "0"
+      }
+    },
+    "entradilla": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fuente.texto}",
+        "fontWeight": 400,
+        "fontSize": "18px",
+        "lineHeight": 1.6,
+        "letterSpacing": "0"
+      }
+    },
+    "cuerpo": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fuente.texto}",
+        "fontWeight": 400,
+        "fontSize": "16px",
+        "lineHeight": 1.6,
+        "letterSpacing": "0"
+      }
+    },
+    "pequeno": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fuente.texto}",
+        "fontWeight": 500,
+        "fontSize": "14px",
+        "lineHeight": 1.55,
+        "letterSpacing": "0"
+      }
+    },
+    "etiqueta": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fuente.mono}",
+        "fontWeight": 500,
+        "fontSize": "12px",
+        "lineHeight": 1.4,
+        "letterSpacing": "0.14em"
+      },
+      "$description": "En mayúsculas."
+    }
+  },
+  "radio": {
+    "sm": {
+      "$type": "dimension",
+      "$value": "8px"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "14px",
+      "$description": "Tarjetas"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "22px",
+      "$description": "Ícono de app"
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": "999px",
+      "$description": "Botones y etiquetas"
+    }
+  },
+  "linea": {
+    "$type": "dimension",
+    "$value": "1.5px",
+    "$description": "Bordes y separadores"
+  },
+  "espacio": {
+    "1": {
+      "$type": "dimension",
+      "$value": "4px"
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "8px"
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": "12px"
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": "20px"
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": "24px"
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "32px"
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": "40px"
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": "48px"
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": "64px"
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": "80px"
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": "96px"
+    }
+  }
+}
