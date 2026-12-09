@@ -11,6 +11,7 @@ const MIME_TYPES = {
   '.png': 'image/png',
   '.ico': 'image/x-icon',
   '.mp4': 'video/mp4',
+  '.glb': 'model/gltf-binary',
 };
 
 function getMimeType(pathname) {
@@ -25,6 +26,7 @@ const server = Bun.serve({
     const url = new URL(req.url);
     let pathname = decodeURIComponent(url.pathname);
     if (pathname === '/') pathname = '/index.html';
+    else if (!/\.[a-z0-9]+$/i.test(pathname)) pathname = pathname.replace(/\/$/, '') + '/index.html';
 
     // Evitar traversal fuera de la raíz del proyecto
     const safePath = pathname.replace(/^\/+/, '');

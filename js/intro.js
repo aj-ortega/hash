@@ -1,8 +1,9 @@
 /**
  * Hash · Orquestación de primera impresión
  *
- * 1. Reproduce el video horizontal (1080p60, fondo #000000) hasta el fotograma
- *    exacto donde termina el morph hacia el logo horizontal (~5.04 s).
+ * 1. Reproduce el video horizontal del tema activo (fondo #FFFFFF en claro,
+ *    fondo #000000 en oscuro, 1080p60 a 1.5x) hasta el fotograma exacto donde
+ *    termina el morph hacia el logo horizontal (~5.04 s).
  * 2. Empata con precisión sub-píxel el SVG vectorial original sobre el último
  *    fotograma del video y libera el decodificador de video.
  * 3. Traslada el SVG mediante compositor GPU (translate3d + scale hacia abajo,
@@ -36,6 +37,7 @@ const flightLogo = document.getElementById('intro-flight-logo');
 const navbarLogo = document.getElementById('navbar-logo');
 const siteNav = document.getElementById('site-nav');
 const heroSection = document.querySelector('.hero');
+const heroCta = document.querySelector('.hero-cta-wrap');
 const navToggle = document.getElementById('nav-toggle');
 const navList = document.getElementById('nav-list');
 
@@ -47,8 +49,19 @@ function setupNavInteractions() {
   document.querySelectorAll('[data-nav-noop]').forEach((link) => {
     link.addEventListener('click', (event) => {
       event.preventDefault();
+      const href = link.getAttribute('href') || '';
+      const target =
+        href.startsWith('#') && href.length > 1
+          ? document.querySelector(href)
+          : null;
+
       if (navToggle && navList?.classList.contains('is-open')) {
         closeMobileMenu();
+      }
+
+      if (target) {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       }
     });
   });
@@ -95,6 +108,7 @@ function finishIntro() {
   root.dataset.intro = 'complete';
   siteNav?.classList.remove('is-revealing');
   heroSection?.classList.remove('is-revealing');
+  heroCta?.classList.remove('is-revealing');
 
   if (introStage) {
     introStage.hidden = true;
@@ -150,8 +164,8 @@ async function transitionLogoToNavbar({ skipCrossfade = false } = {}) {
     }
   }
 
-  // Libera el fondo negro del escenario para que el logo vuele limpio sobre el lienzo
-  introStage.style.backgroundColor = 'transparent';
+  // Libera el fondo del escenario para fundirse suavemente con el lienzo del tema activo
+  introStage.classList.add('is-released');
 
   const targetRect = navbarLogo.getBoundingClientRect();
   const dx = targetRect.left - startRect.left;
@@ -161,6 +175,7 @@ async function transitionLogoToNavbar({ skipCrossfade = false } = {}) {
   const navRevealTimer = window.setTimeout(() => {
     siteNav?.classList.add('is-revealing');
     heroSection?.classList.add('is-revealing');
+    heroCta?.classList.add('is-revealing');
   }, NAV_REVEAL_DELAY_MS);
 
   activeAnimation = flightLogo.animate(
@@ -213,6 +228,12 @@ function monitorVideoProgress() {
   }, { once: true });
 }
 
+function getThemeVideoSrc() {
+  if (!introVideo) return '';
+  const isDark = root.dataset.theme === 'oscuro';
+  return (isDark ? introVideo.dataset.srcOscuro : introVideo.dataset.srcClaro) || '';
+}
+
 function initIntro() {
   setupNavInteractions();
 
@@ -222,12 +243,39 @@ function initIntro() {
     return;
   }
 
+  const initialSrc = getThemeVideoSrc();
+  if (!initialSrc) {
+    finishIntro();
+    return;
+  }
+
   root.dataset.intro = 'playing';
+  introVideo.src = initialSrc;
   introVideo.defaultPlaybackRate = INTRO_SPEED;
   introVideo.playbackRate = INTRO_SPEED;
   introVideo.addEventListener('loadedmetadata', () => {
     introVideo.playbackRate = INTRO_SPEED;
   }, { once: true });
+
+  // Si el tema del sistema cambia mientras corre el video, sincroniza la variante correspondiente
+  const themeObserver = new MutationObserver(() => {
+    if (hasStartedFlight || isComplete) {
+      themeObserver.disconnect();
+      return;
+    }
+    const nextSrc = getThemeVideoSrc();
+    if (nextSrc && !introVideo.src.endsWith(nextSrc)) {
+      const resumeAt = introVideo.currentTime || 0;
+      introVideo.src = nextSrc;
+      introVideo.defaultPlaybackRate = INTRO_SPEED;
+      introVideo.addEventListener('loadedmetadata', () => {
+        introVideo.currentTime = resumeAt;
+        introVideo.playbackRate = INTRO_SPEED;
+        introVideo.play().catch(() => {});
+      }, { once: true });
+    }
+  });
+  themeObserver.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
   monitorVideoProgress();
 

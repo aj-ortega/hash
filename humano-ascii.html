@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Humano a ASCII · Hash</title>
+  <meta name="description" content="Un busto humano en 3D que se transforma en caracteres ASCII.">
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/hash-tokens.css">
+  <link rel="stylesheet" href="/css/humano-ascii.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/three/build/three.module.min.js",
+        "three/addons/": "/node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="/js/humano-ascii.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a href="/" aria-label="Inicio de Hash">
+      <img src="/assets/logos/hash-logo-horizontal-negativo.svg" alt="Hash" width="84" height="27">
+    </a>
+    <a class="back" href="/">Volver al inicio</a>
+  </header>
+
+  <main class="composition">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Humano <br>a ASCII</h1>
+      <p>Un barrido recorre el busto desde la cabeza hasta el pecho y transforma sus rasgos en caracteres ASCII.</p>
+    </section>
+
+    <figure class="stage" id="stage" aria-label="Busto humano en 3D durante la transformación">
+      <canvas id="viewer" tabindex="0" aria-label="Vista 3D. Usa las flechas izquierda y derecha para girar la figura."></canvas>
+      <p id="load-status" role="status">Cargando modelo…</p>
+      <figcaption>Arrastra para girar</figcaption>
+    </figure>
+
+    <section class="controls" aria-label="Transformación">
+      <div class="control-label">
+        <label for="conversion">Conversión</label>
+        <output for="conversion" id="percent" aria-live="off">0 %</output>
+      </div>
+      <input type="range" id="conversion" min="0" max="100" value="0" disabled>
+      <div class="endpoints" aria-hidden="true"><span>Modelo 3D</span><span>ASCII</span></div>
+      <div class="actions">
+        <button id="playback" type="button" disabled>Reproducir</button>
+        <a class="download" href="/assets/models/humano.glb" download>Descargar GLB</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

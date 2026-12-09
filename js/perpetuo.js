@@ -1,4 +1,5 @@
-// Generado por figura/build.mjs; no editar a mano.
+// Generado por figura/build-perpetuo.mjs; no editar a mano.
+const k = (() => {
 const AZIMUTH = 45;
 const ELEVATION = 30;
 const SHADES = 4;
@@ -674,176 +675,287 @@ const ISO_CSS = `
 @media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
 `;
 
+return { AZIMUTH, ELEVATION, SHADES, cameraOf, iso, towardViewer, depthOf, pathOf, joinPaths, roundedPlan, extrude, ringOf, slabOf, circleRing, cylinder, insetPlan, onTop, planOutline, lineOnTop, segment, rise, ring, pointsAt, dotGrid, corners, boxCorners, knurl, sideArc, ringSeam, sideSeam, sideRing, coil, topTicks, sideTicks, radialTicks, haloOf, axisVector, translateAlong, holdStill, topMatrix, sideMatrix, screenRise, fitProjection, solidSvg, lineSvg, dotsSvg, fadedSvg, fadeLineSvg, wireSvg, faceTextSvg, groupSvg, figureSvg, plateHtml, pageHtml, ISO_CSS };
+})();
+const M = (() => {
+// Modelo de la máquina "perpetua" de la portada. Lo usan figura/build-perpetuo.mjs (primer
+// cuadro) y js/perpetuo.js (empaquetado). Todas las piezas se mueven desde machineAt(t).
+const TAU = Math.PI * 2;
+const DEG = Math.PI / 180;
 
-const P = {"origin":[385.8207483290823,187.69233609185127],"scale":0.9184473643800898,"azimuth":69,"elevation":29};
-const STATIONS = [-180,-60,60,180];
-const INLET = 128, RECEIVER = 11, QUEUE_STOP = 83;
-const rounds = {"manual":[{"backlog":0,"start":1,"confirmed":4.45},{"backlog":4.5,"expired":4},{"backlog":0,"start":1,"confirmed":4.45},{"backlog":5.2,"expired":4}],"automatic":[{"backlog":0,"start":1,"confirmed":2.2},{"backlog":0,"start":1,"confirmed":2.2},{"backlog":0,"start":1,"confirmed":2.2},{"backlog":0,"start":1,"confirmed":2.2}]};
-const windowSeconds = 8;
+// Escala: 1 unidad = 8,4 mm. El péndulo mide 118 u = 0,99 m y bate segundos.
+const MM = 8.4;
+const G_U = 9810 / MM;                       // gravedad en unidades/s²
+const PIVOT_Z = 156;
+const BOB_Z = 38;
+const LENGTH = PIVOT_Z - BOB_Z;
+const PERIOD = TAU * Math.sqrt(LENGTH / G_U); // 2,00 s
+const SWING = 6;                              // grados de amplitud
 
-const demo = document.querySelector(".hero-figure");
-if (demo) {
-  const part = (name) => demo.querySelector('[data-part="' + name + '"]');
-  const play = demo.querySelector("[data-play]");
-  const modes = [...demo.querySelectorAll("[data-mode]")];
-  const readout = demo.querySelector("[data-readout]");
-  const reply = demo.querySelector("[data-reply]");
-  const queue = demo.querySelector("[data-queue]");
-  const meter = [...demo.querySelectorAll(".demo-meter span")];
-  const status = demo.querySelector("[role=status]");
-  const stage = demo.querySelector(".iso-stage");
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const clamp = (n) => Math.min(1, Math.max(0, n));
-  const stations = STATIONS.map((x, i) => ({
-    x, from: 0, mix: 0, desk: part("desk-" + i), rack: part("rack-" + i),
-    screen: part("type-" + i), lamp: part("lamp-" + i),
-    message: part("message-" + i), backlog: part("backlog-" + i),
-    hands: [part("hand-" + i + "-0"), part("hand-" + i + "-1")],
-  }));
-  let mode = "manual", time = 0, playing = !reduce.matches, tour = playing;
-  let visible = false, last = null, frame = 0, announced = false;
+const AXLE = [0, 120];          // centro de la rueda (x, z)
+const RIM = 76;                 // radio de las bisagras
+const ARM = 22;                 // bisagra → centro de la pesa
+const ARMS = 12;
+const WEIGHT = 6;               // radio de las pesas
+const TEETH = 30;               // rueda de escape
+const STEP = 360 / (2 * TEETH); // 6° por batida
+const PULLEY = [16, 4];         // eje principal → elevador: 4 vueltas por vuelta
+const SPROCKET = 10;
+const LIFT = { x: 210, z0: 16, z1: 196 };
+const CUPS = 16;
+const BALL = 5;
+const BALLS = 10;
 
-  function draw() {
-    const auto = mode === "automatic";
-    const elapsed = Math.min(windowSeconds, Math.max(0, time));
-    const chats = rounds[mode];
-    stations.forEach((s, i) => {
-      const chat = chats[i];
-      const target = Number(auto);
-      const transition = clamp((time + 1.1 - i * 0.12) / 0.72);
-      const mix = reduce.matches ? target : s.from + (target - s.from) * (transition ** 2 * (3 - 2 * transition));
-      s.mix = mix;
-      s.desk.setAttribute("opacity", 1 - clamp(mix * 2));
-      s.rack.setAttribute("opacity", clamp((mix - 0.5) * 2));
-      s.rack.setAttribute("transform", translateAlong(P, [0, 0, (1 - mix) * 39]));
+// Batidas: el escape suelta un diente al cruzar el centro; el avance dura 0,14 s.
+function machineAt(t) {
+  const half = PERIOD / 2;
+  const phase = t / half + 0.5;
+  const k = Math.floor(phase);
+  const f = phase - k;
+  const ease = f < 0.07 ? 0.5 - 0.5 * Math.cos((Math.PI * f) / 0.07) : 1;
+  const beats = k - 1 + ease;
+  const wheel = -STEP * beats;                       // grados, horario en pantalla
+  const sprocket = wheel * (PULLEY[0] / PULLEY[1]);
+  return {
+    beats,
+    swing: SWING * Math.sin((TAU * t) / PERIOD),
+    wheel,
+    sprocket,
+    chain: (-sprocket * DEG) * SPROCKET,             // avance de la cadena (u)
+    turns: -wheel / 360,
+  };
+}
 
-      const confirmed = elapsed >= chat.confirmed;
-      const expired = elapsed >= chat.expired;
-      const approach = clamp(elapsed / 1);
-      const stop = chat.backlog ? QUEUE_STOP : RECEIVER;
-      const y = INLET + approach * (stop - INLET);
-      const fade = expired ? clamp((elapsed - chat.expired - 0.55) / 0.35) : 0;
-      s.message.toggleAttribute("data-confirmed", confirmed);
-      s.message.toggleAttribute("data-expired", expired);
-      s.message.setAttribute("opacity", clamp(elapsed * 4) * (1 - fade));
-      s.message.setAttribute("transform", translateAlong(P, [s.x, y, 0.8 * clamp((33 - y) / 13)]));
-      const backlog = rounds.manual[i].backlog;
-      const remaining = 1 + backlog - elapsed;
-      s.backlog.setAttribute("opacity", (1 - mix) * Number(backlog > 0) * clamp(remaining / 0.45));
+// Brazo articulado: cuelga libre entre dos topes, 0° (extendido) y 110° (plegado).
+function armTarget(radialDeg) {
+  let free = -90 - radialDeg;
+  free = ((free + 180) % 360 + 360) % 360 - 180;
+  return radialDeg + Math.min(110, Math.max(0, free));
+}
+const hingeOf = (wheelDeg, i) => {
+  const a = (wheelDeg + (360 / ARMS) * i) * DEG;
+  return [AXLE[0] + RIM * Math.cos(a), AXLE[1] + RIM * Math.sin(a), wheelDeg + (360 / ARMS) * i];
+};
+const tipOf = (hinge, armDeg) => [hinge[0] + ARM * Math.cos(armDeg * DEG), hinge[1] + ARM * Math.sin(armDeg * DEG)];
 
-      const active = time >= 0 && (chat.backlog ? elapsed < 1 + chat.backlog : elapsed >= chat.start && elapsed < chat.confirmed);
-      s.lamp.toggleAttribute("data-on", active);
-      s.rack.toggleAttribute("data-on", active);
-      s.hands.forEach((hand, k) => hand.setAttribute("transform", active && !reduce.matches ? translateAlong(P, [0, 0, 0.6 * Math.max(0, Math.sin(elapsed * 17 + k * 2.1))]) : ""));
-      const progress = clamp((elapsed + i * 0.32) / 2);
-      s.screen.setAttribute("d", [46, 43.2, 40.4].map((z, row) => {
-        const start = row === 1 ? -43 : -48;
-        const width = row === 1 ? 6.5 : 8.2;
-        const x = s.x - 13.95;
-        const end = start + width * (row === 1 && active ? progress : 1);
-        return segment([x, start, z], [x, end, z], P);
-      }).join(""));
-      s.screen.toggleAttribute("data-on", active);
-    });
+// --- Cadena del elevador: sube por la izquierda (x = 190) y baja por la derecha ---------
+const UP = LIFT.z1 - LIFT.z0;
+const ARC = Math.PI * SPROCKET;
+const CHAIN_LENGTH = 2 * UP + 2 * ARC;
+function chainPoint(p) {
+  p = ((p % CHAIN_LENGTH) + CHAIN_LENGTH) % CHAIN_LENGTH;
+  const { x, z0, z1 } = LIFT;
+  if (p < UP) return { at: [x - SPROCKET, z0 + p], out: [-1, 0], tan: 90 };
+  p -= UP;
+  if (p < ARC) { const a = Math.PI - p / SPROCKET; return { at: [x + SPROCKET * Math.cos(a), z1 + SPROCKET * Math.sin(a)], out: [Math.cos(a), Math.sin(a)], tan: (a / DEG) - 90 }; }
+  p -= ARC;
+  if (p < UP) return { at: [x + SPROCKET, z1 - p], out: [1, 0], tan: -90 };
+  p -= UP;
+  const a = -p / SPROCKET;
+  return { at: [x + SPROCKET * Math.cos(a), z0 + SPROCKET * Math.sin(a)], out: [Math.cos(a), Math.sin(a)], tan: (a / DEG) - 90 };
+}
 
-    const waiting = chats.filter((chat) => elapsed >= 1 && elapsed < (chat.start ?? chat.expired)).length;
-    const expired = chats.filter((chat) => elapsed >= chat.expired).length;
-    const total = chats.filter((chat) => elapsed >= chat.confirmed).length;
-    const count = total + " de " + chats.length;
-    const queueText = waiting + " en espera · " + expired + (expired === 1 ? " vencido" : " vencidos");
-    if (readout.textContent !== count) readout.textContent = count;
-    if (queue.textContent !== queueText) queue.textContent = queueText;
-    meter.forEach((bar, i) => {
-      bar.toggleAttribute("data-on", elapsed >= chats[i].confirmed);
-      bar.toggleAttribute("data-expired", elapsed >= chats[i].expired);
-    });
-    const message = total > 0 ? "✓ Tu pedido está confirmado."
-      : elapsed >= chats[0].start ? "Revisando el pedido." : "Esperando respuesta";
-    if (reply.textContent !== message) reply.textContent = message;
+// --- Rampa en zigzag: seis tramos de 60 u, vueltas en U de radio 4 -----------------------
+const RAMP_X = [116, 170];
+const DROP = 24, TURN = 4;
+function rampCentre() {
+  const pts = [];
+  let z = LIFT.z1 + 4, x = 186, dir = -1;
+  pts.push([x, z]);
+  for (let seg = 0; seg < 6; seg++) {
+    const endX = seg === 5 ? LIFT.x - SPROCKET - BALL - 2 : dir < 0 ? RAMP_X[0] : RAMP_X[1];
+    const endZ = seg === 5 ? LIFT.z0 : z - DROP;
+    pts.push([endX, endZ]);
+    x = endX; z = endZ;
+    if (seg < 5) {
+      for (let j = 1; j <= 8; j++) {
+        const a = (j / 8) * Math.PI;
+        pts.push([x + dir * TURN * Math.sin(a), z - TURN + TURN * Math.cos(a)]);
+      }
+      z -= 2 * TURN; dir = -dir;
+    }
+  }
+  return pts;
+}
+const RAMP = rampCentre();                    // recorrido del centro de las bolas
+const segLen = RAMP.slice(1).map((p, i) => Math.hypot(p[0] - RAMP[i][0], p[1] - RAMP[i][1]));
+const RAMP_LENGTH = segLen.reduce((a, b) => a + b, 0);
+function rampPoint(s) {
+  s = Math.max(0, Math.min(RAMP_LENGTH, s));
+  for (let i = 0; i < segLen.length; i++) {
+    if (s <= segLen[i] || i === segLen.length - 1) {
+      const a = RAMP[i], b = RAMP[i + 1], f = segLen[i] ? Math.min(1, s / segLen[i]) : 0;
+      return { at: [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f], slope: (a[1] - b[1]) / (segLen[i] || 1) };
+    }
+    s -= segLen[i];
+  }
+}
+
+// --- Bolas: suben en los cangilones y bajan rodando ---------------------------------------
+const ROLL = 5 / 7;          // esfera maciza que rueda sin deslizar
+const TERMINAL = 90;         // u/s: el rozamiento de los rieles limita la velocidad
+const GAP = 2 * BALL + 0.4;
+
+function createBalls() {
+  return Array.from({ length: BALLS }, (_, i) => ({ mode: "ramp", s: RAMP_LENGTH - i * GAP, v: 0, cup: -1 }));
+}
+
+const cupP = (k, chain) => (k * CHAIN_LENGTH) / CUPS + chain;
+function stepBalls(balls, chain0, chain1, dt) {
+  // al subir: el cangilón suelta la bola al llegar arriba
+  for (const b of balls) if (b.mode === "lift") {
+    const p = cupP(b.cup, chain1) - b.lap;
+    if (p >= UP) { b.mode = "ramp"; b.s = 0; b.v = 12; b.cup = -1; }
+  }
+  // rodando: cada bola acelera con la pendiente y no adelanta a la de delante
+  const rolling = balls.filter((b) => b.mode === "ramp").sort((a, b) => b.s - a.s);
+  let ahead = Infinity, vAhead = Infinity;
+  for (const b of rolling) {
+    const { slope } = rampPoint(b.s);
+    const a = G_U * slope * ROLL - (G_U * 0.37 * ROLL / (TERMINAL * TERMINAL)) * b.v * b.v;
+    b.v = Math.max(0, b.v + a * dt);
+    b.s = Math.min(b.s + b.v * dt, RAMP_LENGTH, ahead - GAP);
+    if (b.s >= ahead - GAP - 0.01) b.v = Math.min(b.v, vAhead);
+    if (b.s >= RAMP_LENGTH) b.v = 0;
+    ahead = b.s; vAhead = b.v;
+  }
+  // abajo: un cangilón que pasa por el punto de carga recoge la primera de la fila
+  const head = rolling[0];
+  if (head && head.s >= RAMP_LENGTH - 0.01) {
+    for (let k = 0; k < CUPS; k++) {
+      const p0 = cupP(k, chain0), p1 = cupP(k, chain1);
+      const lap = Math.floor(p1 / CHAIN_LENGTH) * CHAIN_LENGTH;
+      if (p0 < lap && p1 >= lap && !balls.some((b) => b.mode === "lift" && b.cup === k)) {
+        head.mode = "lift"; head.cup = k; head.lap = lap; head.lifted = true;
+        break;
+      }
+    }
+  }
+}
+
+function ballAt(b, chain) {
+  if (b.mode === "lift") {
+    const c = chainPoint(cupP(b.cup, chain) - b.lap);
+    return [c.at[0] + c.out[0] * (BALL + 2), c.at[1] + c.out[1] * (BALL + 2)];
+  }
+  return rampPoint(b.s).at;
+}
+
+function cupsAt(chain) {
+  return Array.from({ length: CUPS }, (_, k) => chainPoint(cupP(k, chain)));
+}
+
+return { MM, G_U, PIVOT_Z, BOB_Z, LENGTH, PERIOD, SWING, AXLE, RIM, ARM, ARMS, WEIGHT, TEETH, STEP, PULLEY, SPROCKET, LIFT, CUPS, BALL, BALLS, machineAt, armTarget, hingeOf, tipOf, CHAIN_LENGTH, chainPoint, RAMP, RAMP_LENGTH, rampPoint, createBalls, stepBalls, ballAt, cupsAt };
+})();
+const DATA = {"P":{"origin":[229.1706781707709,337.5889771055798],"scale":1.1754848486886795,"azimuth":64,"elevation":18},"T_START":240,"balls":[{"mode":"ramp","s":147.69279387444453,"v":91.46132821574875,"cup":-1,"lap":845.6637061435918},{"mode":"lift","s":453.4550704939843,"v":0,"cup":0,"lap":845.6637061435918},{"mode":"lift","s":453.4550704939843,"v":0,"cup":15,"lap":1268.4955592153876},{"mode":"lift","s":453.4550704939843,"v":0,"cup":14,"lap":1268.4955592153876},{"mode":"lift","s":453.4550704939843,"v":0,"cup":13,"lap":1268.4955592153876},{"mode":"lift","s":453.4550704939843,"v":0,"cup":12,"lap":1268.4955592153876},{"mode":"lift","s":453.4550704939843,"v":0,"cup":11,"lap":1268.4955592153876},{"mode":"lift","s":453.4550704939843,"v":0,"cup":10,"lap":1268.4955592153876},{"mode":"ramp","s":453.4550704939843,"v":0,"cup":-1,"lap":845.6637061435918},{"mode":"ramp","s":443.0550704939843,"v":0,"cup":-1,"lap":845.6637061435918}],"lifted":0,"belt":[[211.56135305181272,192.31731393578067],[212.43295134576016,192.82498066948187],[213.1498429624932,193.53454075036072],[213.66644214866713,194.40087462327773],[213.9498993597631,195.3688937904416],[213.98219009918049,196.377043782589],[213.76126106116422,197.3612182888023],[213.30116069655213,198.25883555300945],[212.63114589891845,199.012817826986],[211.79382161521661,199.57522083412783],[210.84243167948722,199.91028245340362],[209.83747314028338,199.99669676356245],[208.84284937019387,199.82896884551693],[-4.628602519224514,135.31587538206773],[-5.653939247120494,134.96773099002885],[-6.653380051531054,134.5510320558333],[-7.622347337708893,134.067687125584],[-8.55640308437256,133.5199099944393],[-9.451269170536047,132.91020956708584],[-10.302846969970073,132.24137836656388],[-11.107236123549415,131.51647974407626],[-11.860752403505932,130.73883384836213],[-12.559944587766322,129.91200241889797],[-13.201610267087434,129.03977247257538],[-13.782810512590009,128.12613895857302],[-14.300883336511287,127.17528646086647],[-14.753455884524087,126.19157003218098],[-15.138455303779676,125.1794952471708],[-15.45411823689709,124.14369756618467],[-15.698998898414914,123.08892110413447],[-15.87197569671418,122.01999690170912],[-15.97225637108289,120.94182079845478],[-15.999381620393637,119.85933100906628],[-15.95322720677438,118.77748550559362],[-15.834004524637296,117.70123930915686],[-15.642259632459385,116.63552179517662],[-15.3788707517495,115.5852141160659],[-15.045044244656868,114.55512684479085],[-14.642309088644325,113.54997794169634],[-14.17250987353308,112.57437114551183],[-13.637798352993686,111.63277488751004],[-13.040623589178631,110.72950182539483],[-12.383720735635787,109.86868909065642],[-11.67009850987859,109.05427933986394],[-10.903025412990612,108.29000269668344],[-10.086014759380893,107.57935966732992],[-9.222808585256033,106.92560510770278],[-8.3173605095108,106.33173331563836],[-7.373817625537019,105.80046431655882],[-6.3965015068891,105.33423140533148],[-5.389888413803207,104.93517000139896],[-4.358588791227314,104.605107868225],[-3.307326152264294,104.34555674185285],[-2.2409154437453487,104.15770540691837],[-1.1642409930225814,104.04241425183102],[-0.0822341369880216,104.0002113280608],[1.000149364218383,104.03128993158015],[2.0779520253630595,104.13550771753822],[3.1462373421743006,104.31238735222252],[4.200112401301681,104.56111869932177],[5.234750290622247,104.88056253047652],[6.24541220725081,105.26925574312273]],"beltY":-32};
+// Vida de la máquina perpetua: la página la recibe dentro de js/perpetuo.js, después de k, M y DATA.
+const stage = document.querySelector(".pp-stage");
+if (stage) {
+  const svg = stage.querySelector("svg");
+  const P = DATA.P;
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const all = (sel) => [...svg.querySelectorAll(sel)];
+  const movers = (sel) => all(sel).map((el) => [...el.querySelectorAll("[data-move]")]);
+  const centreOf = (el) => el.querySelector("[data-move]").getAttribute("transform").replace(/^rotate\([^ ]+ /, "").replace(")", "");
+  const plates = all('[data-part="plate"], [data-part="escape"], [data-part="pulley"]').map((el) => ({ moves: [...el.querySelectorAll("[data-move]")], centre: centreOf(el), ratio: Number(el.dataset.ratio || 1) }));
+  const sprockets = all('[data-part="sprocket"]').map((el) => ({ moves: [...el.querySelectorAll("[data-move]")], centre: el.querySelector("[data-move]").getAttribute("transform").replace(/^rotate\([^ ]+ /, "").replace(")", "") }));
+  const anchor = movers('[data-part="anchor"], [data-part="rod"]');
+  const arms = all("[data-arm]").map((el) => [...el.querySelectorAll("[data-move]")]);
+  const weights = all("[data-weight]");
+  const cups = all("[data-cup]").map((el) => [...el.querySelectorAll("[data-move]")]);
+  const bob = svg.querySelector('[data-part="bob"]');
+  const ballEls = all("[data-ball]");
+  const rollers = svg.querySelector('[data-part="rollers"]');
+  const marks = svg.querySelector('[data-part="belt-marks"]');
+  const DEG = Math.PI / 180;
+  const r2 = (v) => Math.round(v * 100) / 100;
+  const shift = ([x, z]) => k.translateAlong(P, [x, 0, z]);
+
+  const beltLen = [];
+  let total = 0;
+  DATA.belt.forEach((p, i) => { const q = DATA.belt[(i + 1) % DATA.belt.length]; beltLen.push(total); total += Math.hypot(q[0] - p[0], q[1] - p[1]); });
+  const beltAt = (s) => {
+    s = ((s % total) + total) % total;
+    let i = 0;
+    while (i < beltLen.length - 1 && beltLen[i + 1] <= s) i++;
+    const p = DATA.belt[i], q = DATA.belt[(i + 1) % DATA.belt.length];
+    const seg = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, f = (s - beltLen[i]) / seg;
+    return [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f];
+  };
+
+  const balls = DATA.balls.map((b) => ({ ...b }));
+  let t = DATA.T_START, lifted = DATA.lifted, runFor = 0, warp = 1, warpTarget = 1, braked = false;
+  const angles = [];
+  let frame = 0, last = 0, visible = false;
+
+  function draw(m) {
+    plates.forEach((p) => { const deg = m.wheel * p.ratio; p.moves.forEach((el) => el.setAttribute("transform", `rotate(${r2(deg)} ${p.centre})`)); });
+    sprockets.forEach((s) => s.moves.forEach((el) => el.setAttribute("transform", `rotate(${r2(m.sprocket)} ${s.centre})`)));
+    anchor.forEach((moves) => moves.forEach((el) => el.setAttribute("transform", `rotate(${r2(m.swing)} 0 ${M.PIVOT_Z})`)));
+    const a = m.swing * DEG;
+    bob.setAttribute("transform", shift([M.LENGTH * Math.sin(a), M.PIVOT_Z - M.LENGTH * Math.cos(a)]));
+    for (let i = 0; i < M.ARMS; i++) {
+      const h = M.hingeOf(m.wheel, i);
+      const deg = angles[i];
+      arms[i].forEach((el) => el.setAttribute("transform", `translate(${r2(h[0])} ${r2(h[1])}) rotate(${r2(deg)})`));
+      weights[i].setAttribute("transform", shift(M.tipOf(h, deg)));
+    }
+    M.cupsAt(m.chain).forEach((c, i) => cups[i].forEach((el) => el.setAttribute("transform", `translate(${r2(c.at[0])} ${r2(c.at[1])}) rotate(${r2(c.tan - 90)})`)));
+    let d = "";
+    for (let s = ((m.chain % 5) + 5) % 5; s < M.CHAIN_LENGTH; s += 5) { const p = M.chainPoint(s).at; d += `M${r2(p[0])} ${r2(p[1])}h0`; }
+    rollers.setAttribute("d", d);
+    let b = "";
+    const travel = -m.wheel * DEG * M.PULLEY[0];
+    for (let s = travel % 9; s < total; s += 9) { const p = beltAt(s); b += `M${r2(p[0])} ${r2(p[1])}h0`; }
+    marks.setAttribute("d", b);
+    balls.forEach((ball, i) => ballEls[i].setAttribute("transform", shift(M.ballAt(ball, m.chain))));
   }
 
-  function select(next, initial = false) {
-    stations.forEach((station) => { station.from = station.mix; });
-    const changing = stations.some((station) => station.from !== Number(next === "automatic"));
-    time = reduce.matches ? windowSeconds : changing ? -1.1 : initial ? -0.65 : 0;
-    mode = next;
-    announced = false;
-    modes.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.mode === mode)));
-    draw();
-    if (reduce.matches) announce();
+  // brazos: caen hacia su tope con un resorte amortiguado
+  const armState = Array.from({ length: M.ARMS }, () => ({ v: 0 }));
+  function settleArms(m, dt, calm) {
+    for (let i = 0; i < M.ARMS; i++) {
+      const target = M.armTarget(M.hingeOf(m.wheel, i)[2]);
+      if (angles[i] === undefined || calm) { angles[i] = target; continue; }
+      let diff = target - angles[i];
+      diff = ((diff + 180) % 360 + 360) % 360 - 180;
+      const s = armState[i];
+      s.v += (diff * 140 - s.v * 14) * dt;
+      angles[i] += s.v * dt;
+    }
   }
 
-  function announce() {
-    if (announced) return;
-    announced = true;
-    status.textContent = (mode === "manual" ? "Atención manual" : "Atención automática") +
-      ". " + readout.textContent + " pedidos confirmados. " + queue.textContent + ".";
+  function step(dt) {
+    warp += (warpTarget - warp) * (1 - Math.exp(-dt / 0.6));
+    const speed = braked ? 0 : warp;
+    const h = (dt * speed) / 2;
+    for (let i = 0; i < 2; i++) {
+      const c0 = M.machineAt(t).chain;
+      t += h;
+      const c1 = M.machineAt(t).chain;
+      const before = balls.filter((b) => b.mode === "lift").length;
+      M.stepBalls(balls, c0, c1, h);
+      lifted += Math.max(0, balls.filter((b) => b.mode === "lift").length - before);
+      runFor += h;
+    }
   }
 
   function tick(now) {
-    frame = 0;
-    if (!playing || !visible) return;
-    const dt = last === null ? 0 : Math.min((now - last) / 1000, 1 / 20);
+    const dt = last ? Math.min((now - last) / 1000, 1 / 20) : 1 / 60;
     last = now;
-    time += dt * 1.7;
-    if (tour && time >= windowSeconds + 2.8) select(mode === "manual" ? "automatic" : "manual");
-    draw();
-    if (time >= windowSeconds && !tour) {
-      announce();
-      playing = false;
-      updatePlay();
-    }
-    run();
+    step(dt);
+    const m = M.machineAt(t);
+    settleArms(m, dt * (braked ? 1 : warp), false);
+    draw(m);
+    frame = visible && !still.matches ? requestAnimationFrame(tick) : 0;
   }
-
-  const root = document.documentElement;
-  function run() {
-    if (!frame && playing && visible && root.dataset.intro === "complete") frame = requestAnimationFrame(tick);
-  }
-
-  if (root.dataset.intro !== "complete") {
-    const intro = new MutationObserver(() => {
-      if (root.dataset.intro !== "complete") return;
-      intro.disconnect();
-      run();
-    });
-    intro.observe(root, { attributeFilter: ["data-intro"] });
-  }
-
-  function updatePlay() {
-    play.textContent = playing ? "Pausar" : time >= windowSeconds ? "Repetir" : "Continuar";
-    play.hidden = reduce.matches;
-  }
-
-  modes.forEach((button) => button.addEventListener("click", () => {
-    tour = false;
-    playing = !reduce.matches;
-    select(button.dataset.mode);
-    last = null;
-    updatePlay();
-    run();
-  }));
-  play.addEventListener("click", () => {
-    if (!playing && time >= windowSeconds) select(mode);
-    playing = !playing;
-    last = null;
-    updatePlay();
-    run();
-  });
-  new IntersectionObserver((entries) => {
-    visible = entries[entries.length - 1].isIntersecting;
-    last = null;
-    run();
-  }).observe(stage);
-  reduce.addEventListener("change", () => {
-    playing = !reduce.matches;
-    tour = playing;
-    select(mode, true);
-    last = null;
-    updatePlay();
-    run();
-  });
-
-  select(mode, true);
-  updatePlay();
+  const run = () => { if (!frame && visible && !still.matches) { last = 0; frame = requestAnimationFrame(tick); } };
+  const brake = () => { braked = !braked; stage.setAttribute("aria-pressed", String(braked)); run(); };
+  stage.addEventListener("click", brake);
+  stage.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); brake(); } });
+  still.addEventListener("change", run);
+  new IntersectionObserver((entries) => { visible = entries[entries.length - 1].isIntersecting; if (visible) run(); }, { rootMargin: "80px 0px" }).observe(stage);
+  const m0 = M.machineAt(t);
+  settleArms(m0, 0, true);
+  draw(m0);
 }
