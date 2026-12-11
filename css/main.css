@@ -6,9 +6,7 @@
 /* Tema: claro por defecto, oscuro con <html data-theme="oscuro"> (lo pone /js/tema.js) */
 :root {
   color-scheme: light;
-  --pagina: var(--hash-hielo);
-  --tinta: var(--hash-negro-frac);
-  --tinta-suave: var(--hash-acero);
+  --pagina: var(--fondo);
   --pildora: var(--hash-blanco-pechera);
   --pildora-borde: var(--hash-niebla);
   --pildora-activa: var(--hash-hielo);
@@ -20,8 +18,6 @@
 [data-theme="oscuro"] {
   color-scheme: dark;
   --pagina: var(--hash-negro-frac);
-  --tinta: var(--hash-blanco-pechera);
-  --tinta-suave: var(--hash-plata);
   --pildora: var(--hash-noche-polar);
   --pildora-borde: var(--hash-grafito);
   --pildora-activa: var(--hash-grafito);
@@ -83,7 +79,7 @@ body {
 }
 
 .brand-anchor:focus-visible {
-  outline: var(--linea) solid var(--hash-amarillo-pico);
+  outline: 2px solid var(--foco);
   outline-offset: var(--espacio-2);
 }
 
@@ -174,7 +170,7 @@ html[data-intro="flying"] .site-nav:not(.is-revealing) {
 }
 
 .nav-link:focus-visible {
-  outline: var(--linea) solid var(--hash-amarillo-pico);
+  outline: 2px solid var(--foco);
   outline-offset: 4px;
   color: var(--tinta);
 }
@@ -235,7 +231,7 @@ html[data-intro="flying"] .site-nav:not(.is-revealing) {
 }
 
 .theme-toggle:focus-visible {
-  outline: var(--linea) solid var(--hash-amarillo-pico);
+  outline: 2px solid var(--foco);
   outline-offset: 2px;
 }
 
@@ -250,7 +246,7 @@ html[data-intro="flying"] .site-nav:not(.is-revealing) {
 }
 
 .nav-toggle:focus-visible {
-  outline: var(--linea) solid var(--hash-amarillo-pico);
+  outline: 2px solid var(--foco);
   outline-offset: 2px;
 }
 
@@ -345,7 +341,7 @@ html[data-intro="flying"] .hero-cta-wrap:not(.is-revealing) {
 
 .hero-scroll:hover { color: var(--tinta); }
 .hero-scroll:hover .hero-scroll-flecha { background-color: var(--tinta); color: var(--pagina); }
-.hero-scroll:focus-visible { outline: var(--linea) solid var(--tinta); outline-offset: 6px; border-radius: 8px; }
+.hero-scroll:focus-visible { outline: 2px solid var(--foco); outline-offset: 6px; border-radius: 8px; }
 
 @keyframes hero-rebote {
   0%, 100% { transform: translateY(0); }
@@ -387,7 +383,7 @@ html[data-intro="flying"] .hero-cta-wrap:not(.is-revealing) {
 }
 
 .btn-principal:focus-visible {
-  outline: var(--linea) solid var(--tinta);
+  outline: 2px solid var(--foco);
   outline-offset: 3px;
 }
 
@@ -496,7 +492,7 @@ html[data-intro="flying"] .hero-cta-wrap:not(.is-revealing) {
 .tienda-stage { outline: none; cursor: pointer; }
 .tienda-stage:focus-visible { outline: 2px solid var(--hash-amarillo-pico); outline-offset: 4px; border-radius: 8px; }
 .tienda-negro { fill: #0b0d11; }
-.tienda-letrero { fill: #f4f5f7; font-family: Sora, sans-serif; font-weight: 700; letter-spacing: .08em; }
+.tienda-letrero { fill: #f4f5f7; font-family: Jost, sans-serif; font-weight: 700; letter-spacing: .08em; }
 .tienda-vidrio { fill: var(--anatomy-shade-1); opacity: .55; }
 .tienda-print { fill: var(--anatomy-mid); }
 .tienda-raya { --anatomy-paper: #c9dbea; --anatomy-shade-0: #b3c8db; --anatomy-shade-1: #c1d4e5; --anatomy-shade-2: #cfdfec; --anatomy-shade-3: #dbe7f2; --anatomy-top: #e6eff7; }
@@ -514,11 +510,11 @@ html[data-intro="flying"] .hero-cta-wrap:not(.is-revealing) {
 .web-tarjeta { fill: #fff; stroke: #e3e5ea; stroke-width: .3px; }
 .web-amarillo { fill: var(--hash-amarillo-pico); }
 .web-trazo { fill: none; stroke: #9aa0aa; stroke-width: .5px; stroke-linejoin: round; }
-.web-marca, .web-titulo, .web-sub { fill: #0b0d11; font-family: Sora, sans-serif; font-weight: 700; }
+.web-marca, .web-titulo, .web-sub { fill: #0b0d11; font-family: Jost, sans-serif; font-weight: 700; }
 .web-titulo { letter-spacing: -.02em; }
-.web-boton { fill: #0b0d11; font-family: Manrope, sans-serif; font-weight: 700; }
-.web-boton-b { fill: #fff; font-family: Manrope, sans-serif; font-weight: 700; }
-.web-enlace { fill: #4b5563; font-family: Manrope, sans-serif; font-weight: 600; }
+.web-boton { fill: #0b0d11; font-family: "DM Sans", sans-serif; font-weight: 700; }
+.web-boton-b { fill: #fff; font-family: "DM Sans", sans-serif; font-weight: 700; }
+.web-enlace { fill: #4b5563; font-family: "DM Sans", sans-serif; font-weight: 600; }
 [data-tienda] [data-d], [data-tienda] [data-l], [data-cubo] { will-change: transform, opacity; }
 
 /* Máquina perpetua: piezas planas con grosor, rieles, cadena y correa */
