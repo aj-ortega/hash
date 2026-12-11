@@ -49,7 +49,7 @@
    {
     "name": "fondo",
     "value": {
-     "claro": "#F6F7F9",
+     "claro": "#F1F3F6",
      "oscuro": "#0B0F14"
     },
     "usage": "Fondo de página. Claro “Nieve”, oscuro “Noche polar”."

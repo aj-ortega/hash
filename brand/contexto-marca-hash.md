@@ -22,8 +22,8 @@ El isotipo es un **pingüino de frac**: la cúpula negra es la cabeza, los dos f
 ## Reglas rápidas
 
 - Pon el fondo de página en `fondo`, las tarjetas en `superficie` y las bandas alternas en `superficie-alt`.
-- Escribe en `tinta`; usa `tinta-suave` solo para texto secundario. Ambas cumplen 4.5:1 sobre las tres superficies en los dos temas.
-- Usa `pico` como relleno del botón primario con texto `on-pico`, nunca como color de texto sobre `fondo` claro (1.5:1).
+- Escribe en `tinta`; usa `tinta-suave` solo para texto secundario. Ambas cumplen 4.5:1 sobre las tres superficies en los dos temas. El `fondo` claro (#F1F3F6) es el mismo gris de los videos de la web.
+- Usa `pico` como relleno del botón primario con texto `on-pico`, nunca como color de texto sobre `fondo` claro (1.46:1).
 - Usa `glaciar` para enlaces, acento de producto, gráficos y el estado informativo. Es el complemento frío del pico: nunca compitas con él en la misma pieza a partes iguales.
 - Comunica estados con `exito`, `aviso` y `error` sobre su `*-suave`, siempre con ícono y palabra (“Listo”, “Revisa”, “Error”). `aviso` es ámbar, no el `pico`.
 - Marca el foco de teclado con 2px de `fondo` y 2px de `foco` alrededor del control.
@@ -139,7 +139,7 @@ El CMYK es una conversión de referencia: pide a la imprenta una prueba de color
 
 | Rol | Token | Claro HEX | Claro RGB | Oscuro HEX | Oscuro RGB |
 | --- | --- | --- | --- | --- | --- |
-| Fondo de página | `fondo` | #F6F7F9 | 246, 247, 249 | #0B0F14 | 11, 15, 20 |
+| Fondo de página | `fondo` | #F1F3F6 | 241, 243, 246 | #0B0F14 | 11, 15, 20 |
 | Tarjetas y campos | `superficie` | #FFFFFF | 255, 255, 255 | #151A21 | 21, 26, 33 |
 | Bandas y hover | `superficie-alt` | #ECEEF2 | 236, 238, 242 | #1E252E | 30, 37, 46 |
 | Texto principal | `tinta` | #0B0F14 | 11, 15, 20 | #F6F7F9 | 246, 247, 249 |
@@ -169,13 +169,13 @@ Calculado con la fórmula de luminancia relativa de WCAG. AA pide 4.5:1 para tex
 
 | Par | Claro | Oscuro | Resultado |
 | --- | --- | --- | --- |
-| `tinta` sobre `fondo` | 17.93:1 | 17.93:1 | AAA |
+| `tinta` sobre `fondo` | 17.29:1 | 17.93:1 | AAA |
 | `tinta` sobre `superficie` | 19.22:1 | 16.30:1 | AAA |
 | `tinta` sobre `superficie-alt` | 16.55:1 | 14.41:1 | AAA |
-| `tinta-suave` sobre `fondo` | 7.16:1 | 8.77:1 | AAA |
+| `tinta-suave` sobre `fondo` | 6.91:1 | 8.77:1 | AA |
 | `tinta-suave` sobre `superficie` | 7.68:1 | 7.97:1 | AAA |
 | `tinta-suave` sobre `superficie-alt` | 6.61:1 | 7.05:1 | AA |
-| `glaciar` sobre `fondo` | 6.18:1 | 8.29:1 | AA |
+| `glaciar` sobre `fondo` | 5.96:1 | 8.29:1 | AA |
 | `glaciar` sobre `superficie` | 6.63:1 | 7.54:1 | AA |
 | `on-glaciar` sobre `glaciar` | 6.63:1 | 8.29:1 | AA |
 | `on-pico` sobre `pico` | 12.97:1 | 12.97:1 | AAA |
@@ -185,8 +185,8 @@ Calculado con la fórmula de luminancia relativa de WCAG. AA pide 4.5:1 para tex
 | `error` sobre `error-suave` | 4.76:1 | 6.62:1 | AA |
 | `glaciar` sobre `glaciar-suave` | 5.67:1 | 6.40:1 | AA |
 | `linea-control` sobre `superficie` | 3.67:1 | 3.91:1 | AA (no texto, ≥3:1) |
-| `foco` sobre `fondo` | 6.18:1 | 8.29:1 | AA (no texto, ≥3:1) |
-| `pico` sobre `fondo` | 1.51:1 | 11.87:1 | Claro: falla — solo decorativo, nunca texto ni línea fina. Oscuro: AA. |
+| `foco` sobre `fondo` | 5.96:1 | 8.29:1 | AA (no texto, ≥3:1) |
+| `pico` sobre `fondo` | 1.46:1 | 11.87:1 | Claro: falla — solo decorativo, nunca texto ni línea fina. Oscuro: AA. |
 | `pico` sobre `superficie` | 1.62:1 | 10.79:1 | Claro: falla — solo decorativo, nunca texto ni línea fina. Oscuro: AA. |
 
 ### Proporción
