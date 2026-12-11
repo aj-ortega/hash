@@ -5,9 +5,9 @@
  * whatsapp: solo dígitos con código de país, sin "+" ni espacios (ej. 50212345678).
  */
 export const contacto = {
-  whatsapp: '[NÚMERO CON CÓDIGO DE PAÍS, ej. 502XXXXXXXX]',
+  whatsapp: '50246104716',
   correo: '[CORREO DE CONTACTO]',
   ubicacion: 'Guatemala',
   horario: '[HORARIO DE ATENCIÓN]',
-  mensajeWhatsapp: 'Hola HASH, quiero cotizar un proyecto.',
+  mensajeWhatsapp: 'Hola Hash, quiero cotizar un proyecto.',
 };
