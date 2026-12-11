@@ -1,0 +1,542 @@
+/* ==========================================================================
+   Hash · Contacto con formulario (sección #contacto del inicio)
+   Tokens propios del sistema HASH, tema claro. En oscuro se mapean a los del sitio.
+   El amarillo va solo en el botón Enviar.
+   ========================================================================== */
+
+.cotizar {
+  --k-fondo: var(--pagina); /* mismo fondo que el resto de la página */
+  --k-superficie: #FFFFFF;
+  --k-superficie-alt: #ECEEF2;
+  --k-linea: #DDE1E7;
+  --k-linea-control: #7D8695;
+  --k-tinta: #0B0F14;
+  --k-sobre-tinta: #FFFFFF;
+  --k-tinta-suave: #4A5462;
+  --k-pico: #FFC205;
+  --k-pico-hover: #F0B400;
+  --k-sobre-pico: #000000;
+  --k-glaciar: #1F4FD8;
+  --k-glaciar-hover: #1A43B8;
+  --k-exito: #0F7A47;
+  --k-whatsapp: #0F7A47;
+  --k-whatsapp-hover: #0C6239;
+  --k-exito-suave: #E2F5EA;
+  --k-error: #C42B2B;
+  --k-error-suave: #FDE7E7;
+
+  background-color: var(--k-fondo);
+  color: var(--k-tinta);
+  font: 400 16px/26px 'DM Sans', system-ui, sans-serif;
+  scroll-margin-top: var(--espacio-16);
+  outline: none;
+}
+
+[data-theme="oscuro"] .cotizar {
+  --k-superficie: var(--superficie-card);
+  --k-superficie-alt: var(--superficie-marco);
+  --k-linea: var(--hash-grafito);
+  --k-linea-control: var(--hash-plata);
+  --k-tinta: var(--hash-blanco-pechera);
+  --k-sobre-tinta: var(--hash-negro-frac);
+  --k-tinta-suave: var(--hash-plata);
+  --k-glaciar: var(--hash-glaciar-claro);
+  --k-glaciar-hover: #A5C0FF;
+  --k-exito: var(--hash-aurora-claro);
+  --k-exito-suave: color-mix(in srgb, var(--hash-aurora-claro) 14%, transparent);
+  --k-error: var(--hash-coral-claro);
+  --k-error-suave: color-mix(in srgb, var(--hash-coral-claro) 14%, transparent);
+}
+
+/* los display de abajo anularían el atributo hidden */
+.cotizar [hidden] {
+  display: none !important;
+}
+
+.cotizar h2,
+.cotizar h3,
+.cotizar p,
+.cotizar ol,
+.cotizar ul {
+  margin: 0;
+}
+
+.cotizar-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cotizar-ico {
+  flex-shrink: 0;
+}
+
+.cotizar :is(input, select, textarea, button, a):focus-visible,
+.cotizar-chip input:focus-visible + .cotizar-chip-cara,
+.cotizar-alerta:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--k-fondo), 0 0 0 4px var(--k-glaciar);
+}
+
+/* --- Disposición: info a la izquierda, formulario a la derecha ------------ */
+
+.cotizar-contenedor {
+  display: grid;
+  /* mismo reparto que flex 1 1 420px / 1 1 520px */
+  grid-template-columns: minmax(0, 420fr) minmax(0, 520fr);
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    "cabeza  tarjeta"
+    "canales tarjeta"
+    "despues tarjeta";
+  align-items: start;
+  gap: 48px clamp(48px, 6vw, 96px);
+}
+
+.cotizar-pagina {
+  max-width: 1240px;
+  margin: 0 auto;
+  /* Casos termina sin padding inferior: aquí va la separación completa entre secciones */
+  padding: clamp(88px, 10vw, 136px) var(--gutter) clamp(80px, 8vw, 120px);
+}
+
+.cotizar-cabeza { grid-area: cabeza; }
+.cotizar-tarjeta { grid-area: tarjeta; }
+.cotizar-canales { grid-area: canales; }
+.cotizar-despues { grid-area: despues; }
+
+/* --- Cabeza ---------------------------------------------------------------- */
+
+.cotizar-cabeza {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.cotizar-antetitulo {
+  color: var(--k-tinta-suave);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cotizar h2 {
+  color: var(--k-tinta);
+  font: 700 56px/62px 'Jost', system-ui, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+.cotizar-entrada {
+  color: var(--k-tinta-suave);
+  font-size: 20px;
+  line-height: 32px;
+}
+
+
+
+/* --- Canales --------------------------------------------------------------- */
+
+.cotizar-canales {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.cotizar-canal {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.cotizar-canal-ico {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background-color: var(--k-superficie-alt);
+  color: var(--k-tinta);
+}
+
+.cotizar-canal-etiqueta {
+  display: block;
+  color: var(--k-tinta);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.cotizar-canal-valor {
+  display: block;
+  color: var(--k-tinta-suave);
+  overflow-wrap: anywhere;
+}
+
+a.cotizar-canal-valor {
+  border-radius: 4px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a.cotizar-canal-valor:hover {
+  color: var(--k-tinta);
+}
+
+/* --- Qué pasa después ------------------------------------------------------ */
+
+.cotizar-despues {
+  padding: 28px;
+  border-radius: 20px;
+  background-color: var(--k-superficie-alt);
+}
+
+.cotizar-despues h3 {
+  color: var(--k-tinta);
+  font: 600 22px/30px 'Jost', system-ui, sans-serif;
+}
+
+.cotizar-despues ol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.cotizar-despues li {
+  display: flex;
+  gap: 12px;
+}
+
+.cotizar-paso {
+  flex-shrink: 0;
+  color: var(--k-tinta-suave);
+  font: 500 14px/26px 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* --- Tarjeta y formulario -------------------------------------------------- */
+
+.cotizar-tarjeta {
+  padding: clamp(28px, 4vw, 56px);
+  border: 1px solid var(--k-linea);
+  border-radius: 20px;
+  background-color: var(--k-superficie);
+}
+
+.cotizar-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cotizar-legal {
+  color: var(--k-tinta-suave);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.cotizar-fila {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 16px;
+}
+
+.cotizar-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cotizar-campo label,
+.cotizar-servicios legend {
+  color: var(--k-tinta);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.cotizar-opcional {
+  color: var(--k-tinta-suave);
+  font-weight: 400;
+}
+
+.cotizar-campo :is(input, select, textarea) {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--k-linea-control);
+  border-radius: 12px;
+  background-color: var(--k-superficie);
+  color: var(--k-tinta);
+  font: 400 16px/26px 'DM Sans', system-ui, sans-serif;
+}
+
+.cotizar-campo textarea {
+  resize: vertical;
+}
+
+.cotizar-campo ::placeholder {
+  color: var(--k-tinta-suave);
+  opacity: 1;
+}
+
+.cotizar-campo [aria-invalid="true"] {
+  border-color: var(--k-error);
+}
+
+.cotizar-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--k-error);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.cotizar-error svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* --- Chips ----------------------------------------------------------------- */
+
+.cotizar-servicios {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.cotizar-servicios legend {
+  margin-bottom: 8px;
+  padding: 0;
+}
+
+.cotizar-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cotizar-chip {
+  position: relative;
+}
+
+.cotizar-chip-cara {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border: 1px solid var(--k-linea);
+  border-radius: 999px;
+  background-color: var(--k-superficie);
+  color: var(--k-tinta);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.cotizar-chip-check {
+  display: none;
+}
+
+.cotizar-chip:hover input:not(:checked) + .cotizar-chip-cara {
+  background-color: var(--k-superficie-alt);
+}
+
+.cotizar-chip input:checked + .cotizar-chip-cara {
+  border-color: var(--k-tinta);
+  background-color: var(--k-tinta);
+  color: var(--k-sobre-tinta);
+}
+
+.cotizar-chip input:checked + .cotizar-chip-cara .cotizar-chip-check {
+  display: block;
+}
+
+/* --- Honeypot -------------------------------------------------------------- */
+
+.cotizar-trampa {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* --- Envío y alertas -------------------------------------------------------- */
+
+/* enviar arriba (acción principal, amarilla); WhatsApp debajo como alternativa directa */
+.cotizar-acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* verde oscuro: el #25D366 de WhatsApp con texto blanco no llega a 4.5:1 */
+.cotizar-whatsapp {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 999px;
+  background-color: var(--k-whatsapp);
+  color: #FFFFFF;
+  font-weight: 600;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+.cotizar-whatsapp:hover {
+  background-color: var(--k-whatsapp-hover);
+}
+
+.cotizar-enviar {
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--k-pico);
+  color: var(--k-sobre-pico);
+  font: 600 16px/24px 'DM Sans', system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.cotizar-enviar:hover {
+  background-color: var(--k-pico-hover);
+}
+
+.cotizar-enviar:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.cotizar-alerta {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  color: var(--k-tinta);
+}
+
+.cotizar-alerta .cotizar-ico {
+  margin-top: 3px;
+}
+
+.cotizar-alerta-error {
+  background-color: var(--k-error-suave);
+}
+
+.cotizar-alerta-error .cotizar-ico {
+  color: var(--k-error);
+}
+
+.cotizar-alerta a {
+  border-radius: 4px;
+  color: var(--k-glaciar);
+  font-weight: 600;
+}
+
+.cotizar-alerta a:hover {
+  color: var(--k-glaciar-hover);
+}
+
+/* --- Éxito: reemplaza al formulario dentro de la tarjeta ------------------- */
+
+.cotizar-exito {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.cotizar-exito-ico {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 4px;
+  border-radius: 999px;
+  background-color: var(--k-exito-suave);
+  color: var(--k-exito);
+}
+
+.cotizar-exito h3 {
+  color: var(--k-tinta);
+  font: 600 28px/36px 'Jost', system-ui, sans-serif;
+  outline: none;
+}
+
+.cotizar-exito p {
+  color: var(--k-tinta-suave);
+}
+
+.cotizar-exito-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 4px;
+}
+
+.cotizar-exito-enlaces a {
+  padding: 10px 0;
+  border-radius: 4px;
+  color: var(--k-glaciar);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cotizar-exito-enlaces a:hover {
+  color: var(--k-glaciar-hover);
+  text-decoration: underline;
+}
+
+/* --- Responsive -------------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+  .cotizar-contenedor {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "cabeza" "tarjeta" "canales" "despues";
+  }
+}
+
+@media (max-width: 640px) {
+  .cotizar h2 {
+    font-size: 36px;
+    line-height: 42px;
+  }
+
+  /* mismo borde lateral que Casos, justo arriba */
+  .cotizar-pagina {
+    padding-inline: 16px;
+  }
+
+  .cotizar-tarjeta {
+    padding: 24px 20px;
+  }
+
+  .cotizar-fila {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cotizar-chip-cara {
+    min-height: 44px;
+  }
+}

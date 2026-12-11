@@ -7,8 +7,5 @@
   "scripts": {
     "dev": "bun run server.js",
     "start": "bun run server.js"
-  },
-  "dependencies": {
-    "three": "0.180.0"
   }
 }

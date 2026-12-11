@@ -1,0 +1,387 @@
+/* ==========================================================================
+   Hash · Casos (sección de la página de proyectos)
+   Tokens propios del sistema HASH, tema claro. En oscuro se mapean a los del sitio.
+   ========================================================================== */
+
+.casos {
+  --c-fondo: var(--pagina); /* mismo fondo que el resto de la página */
+  --c-superficie: #FFFFFF;
+  --c-superficie-alt: #ECEEF2;
+  --c-linea: #DDE1E7;
+  --c-tinta: #0B0F14;
+  --c-sobre-tinta: #FFFFFF;
+  --c-tinta-suave: #4A5462;
+  --c-glaciar: #1F4FD8;
+  --c-glaciar-hover: #1A43B8;
+  --c-glaciar-suave: #E7EDFF;
+  /* amarillo de marca solo como fondo, con texto negro: como texto sobre claro no pasa contraste */
+  --c-amarillo: var(--hash-amarillo-pico);
+  --c-amarillo-suave: #FFF1C2;
+  --c-sobre-amarillo: var(--hash-negro-frac);
+  --c-amarillo-texto: var(--hash-ambar); /* amarillo de marca para texto sobre claro (5.5:1) */
+
+  background-color: var(--c-fondo);
+  color: var(--c-tinta);
+  font: 400 16px/26px 'DM Sans', system-ui, sans-serif;
+  scroll-margin-top: var(--espacio-16);
+}
+
+[data-theme="oscuro"] .casos {
+  --c-superficie: var(--superficie-card);
+  --c-superficie-alt: var(--superficie-marco);
+  --c-linea: var(--hash-grafito);
+  --c-tinta: var(--hash-blanco-pechera);
+  --c-sobre-tinta: var(--hash-negro-frac);
+  --c-tinta-suave: var(--hash-plata);
+  --c-glaciar: var(--hash-glaciar-claro);
+  --c-glaciar-hover: #A5C0FF;
+  --c-glaciar-suave: color-mix(in srgb, var(--hash-glaciar-claro) 16%, transparent);
+  --c-amarillo-suave: color-mix(in srgb, var(--hash-amarillo-pico) 18%, transparent);
+  --c-amarillo-texto: var(--hash-amarillo-pico);
+}
+
+/* el display de .caso, .casos-grid y .casos-filtros anularía el atributo hidden */
+.casos [hidden] {
+  display: none;
+}
+
+.casos-contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 48px 32px 0;
+}
+
+/* sin caja propia: destacados y grid toman el gap de .casos-contenedor */
+.casos-lista {
+  display: contents;
+}
+
+.casos h2,
+.casos h3,
+.casos h4,
+.casos p {
+  margin: 0;
+}
+
+.casos h2,
+.casos h3 {
+  color: var(--c-tinta);
+  font-family: 'Jost', system-ui, sans-serif;
+  font-weight: 600;
+}
+
+.casos-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --- Encabezado y filtros --------------------------------------------- */
+
+.casos-cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.casos h2 {
+  font-size: 40px;
+  line-height: 48px;
+  letter-spacing: -0.01em;
+}
+
+.casos-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.casos-filtro {
+  padding: 12px 20px;
+  border: 1px solid var(--c-linea);
+  border-radius: 999px;
+  background-color: var(--c-superficie);
+  color: var(--c-tinta);
+  font: 600 14px/20px 'DM Sans', system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.casos-filtro:hover {
+  background-color: var(--c-superficie-alt);
+}
+
+.casos-filtro[aria-pressed="true"] {
+  border-color: var(--c-tinta);
+  background-color: var(--c-tinta);
+  color: var(--c-sobre-tinta);
+}
+
+.casos button:focus-visible,
+.casos a:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--c-fondo), 0 0 0 4px var(--c-glaciar);
+}
+
+/* --- Tarjetas ---------------------------------------------------------- */
+
+.casos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: 32px;
+}
+
+.caso {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--c-linea);
+  border-radius: 24px;
+  background-color: var(--c-superficie);
+  overflow: hidden;
+}
+
+.caso-media {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: var(--c-superficie-alt);
+}
+
+/* el anillo de foco va por dentro: la tarjeta recorta lo que sale */
+.casos .caso-media:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--c-fondo), inset 0 0 0 4px var(--c-glaciar);
+}
+
+.caso-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .caso-media img {
+    transition: transform 300ms ease;
+  }
+
+  .caso-media:hover img {
+    transform: scale(1.03);
+  }
+}
+
+.caso-cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px 32px 32px;
+}
+
+.caso-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.caso-etiqueta {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: var(--c-amarillo-suave);
+  color: var(--c-tinta);
+  font: 600 13px/18px 'DM Sans', system-ui, sans-serif;
+}
+
+.caso-etiqueta-ia {
+  background-color: var(--c-amarillo);
+  color: var(--c-sobre-amarillo);
+}
+
+.caso h3 {
+  font-size: 28px;
+  line-height: 36px;
+}
+
+.caso-cliente {
+  color: var(--c-tinta-suave);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.caso-descripcion,
+.casos-vacio {
+  color: var(--c-tinta-suave);
+}
+
+.caso-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-top: 4px;
+}
+
+.caso-enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 4px;
+  color: var(--c-amarillo-texto);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.caso-enlace:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.caso-enlace-sitio {
+  color: var(--c-tinta);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .caso-enlace span[aria-hidden] {
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .caso-enlace:hover span[aria-hidden] {
+    transform: translateX(2px);
+  }
+}
+
+.casos-ver-todos {
+  border-radius: 4px;
+  color: var(--c-glaciar);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.casos-ver-todos:hover {
+  color: var(--c-glaciar-hover);
+  text-decoration: underline;
+}
+
+.casos-ver-todos {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* --- Destacado: a todo el ancho, con reto, hicimos y resultado -------- */
+
+.caso-destacado {
+  border-radius: 32px;
+}
+
+.caso-destacado .caso-media {
+  display: flex;
+  justify-content: center;
+  aspect-ratio: auto;
+  padding: 32px;
+}
+
+.caso-destacado .caso-media img {
+  max-width: 940px;
+  height: auto;
+  object-fit: contain;
+}
+
+.caso-destacado .caso-cuerpo {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 48px;
+  padding: 40px 48px 48px;
+}
+
+.caso-destacado-intro {
+  display: flex;
+  flex: 1 1 320px;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.caso-antetitulo {
+  color: var(--c-glaciar);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.caso-destacado h3 {
+  font-size: 32px;
+  line-height: 40px;
+}
+
+.caso-destacado .caso-cliente {
+  font-size: 16px;
+  line-height: 26px;
+}
+
+.caso-bloques {
+  display: grid;
+  flex: 2 1 560px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  align-content: start;
+  gap: 32px;
+  min-width: 0;
+}
+
+.caso-bloque {
+  padding-top: 16px;
+  border-top: 1px solid var(--c-linea);
+}
+
+.caso-bloque h4 {
+  color: var(--c-tinta);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.caso-bloque p {
+  margin-top: 4px;
+  color: var(--c-tinta-suave);
+}
+
+/* --- Responsive -------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  .casos-contenedor {
+    padding-inline: 16px;
+  }
+
+  .casos h2 {
+    font-size: 30px;
+    line-height: 36px;
+  }
+
+  .caso h3 {
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .caso-cuerpo {
+    padding: 24px;
+  }
+
+  .caso-destacado .caso-media {
+    padding: 20px;
+  }
+
+  .caso-destacado .caso-cuerpo {
+    gap: 32px;
+    padding: 28px 24px 32px;
+  }
+}
