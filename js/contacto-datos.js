@@ -9,5 +9,5 @@ export const contacto = {
   correo: '[CORREO DE CONTACTO]',
   ubicacion: 'Guatemala',
   horario: '[HORARIO DE ATENCIÓN]',
-  mensajeWhatsapp: 'Hola HASH, quiero cotizar un proyecto.',
+  mensajeWhatsapp: 'Hola Hash, quiero cotizar un proyecto.',
 };

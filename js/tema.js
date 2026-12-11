@@ -5,7 +5,7 @@
   const guardado = () => { try { return localStorage.getItem('tema'); } catch { return null; } };
   const aplicar = (tema) => {
     root.dataset.theme = tema;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', tema === 'oscuro' ? '#000000' : '#F1F3F6');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', tema === 'oscuro' ? '#000000' : '#F6F7F9');
     const boton = document.getElementById('theme-toggle');
     if (boton) {
       boton.setAttribute('aria-pressed', String(tema === 'oscuro'));

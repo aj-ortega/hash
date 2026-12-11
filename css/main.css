@@ -6,9 +6,8 @@
 /* Tema: claro por defecto, oscuro con <html data-theme="oscuro"> (lo pone /js/tema.js) */
 :root {
   color-scheme: light;
-  --pagina: var(--hash-hielo);
-  --tinta: var(--hash-negro-frac);
-  --tinta-suave: var(--hash-acero);
+  --pagina: var(--fondo);
+  --linea-ancho: 1.5px;
   --pildora: var(--hash-blanco-pechera);
   --pildora-borde: var(--hash-niebla);
   --pildora-activa: var(--hash-hielo);
@@ -32,8 +31,6 @@
 [data-theme="oscuro"] {
   color-scheme: dark;
   --pagina: var(--hash-negro-frac);
-  --tinta: var(--hash-blanco-pechera);
-  --tinta-suave: var(--hash-plata);
   --pildora: var(--hash-noche-polar);
   --pildora-borde: var(--hash-grafito);
   --pildora-activa: var(--hash-grafito);
@@ -119,7 +116,7 @@ html[data-intro="playing"] .site-header::before {
 }
 
 .brand-anchor:focus-visible {
-  outline: var(--linea) solid var(--hash-amarillo-pico);
+  outline: 2px solid var(--foco);
   outline-offset: var(--espacio-2);
 }
 
@@ -208,7 +205,7 @@ html[data-intro="flying"] .site-nav:not(.is-revealing) {
 }
 
 .nav-link:focus-visible {
-  outline: var(--linea) solid var(--hash-amarillo-pico);
+  outline: 2px solid var(--foco);
   outline-offset: 4px;
   color: var(--tinta);
 }
@@ -269,7 +266,7 @@ html[data-intro="flying"] .site-nav:not(.is-revealing) {
 }
 
 .theme-toggle:focus-visible {
-  outline: var(--linea) solid var(--hash-amarillo-pico);
+  outline: 2px solid var(--foco);
   outline-offset: 2px;
 }
 
@@ -284,7 +281,7 @@ html[data-intro="flying"] .site-nav:not(.is-revealing) {
 }
 
 .nav-toggle:focus-visible {
-  outline: var(--linea) solid var(--hash-amarillo-pico);
+  outline: 2px solid var(--foco);
   outline-offset: 2px;
 }
 
@@ -388,7 +385,7 @@ html[data-intro="flying"] .hero-cta-wrap:not(.is-revealing) {
 
 .hero-scroll:hover { color: var(--tinta); }
 .hero-scroll:hover .hero-scroll-flecha { background-color: var(--tinta); color: var(--pagina); }
-.hero-scroll:focus-visible { outline: var(--linea) solid var(--tinta); outline-offset: 6px; border-radius: 8px; }
+.hero-scroll:focus-visible { outline: 2px solid var(--foco); outline-offset: 6px; border-radius: 8px; }
 
 @keyframes hero-rebote {
   0%, 100% { transform: translateY(0); }
@@ -430,7 +427,7 @@ html[data-intro="flying"] .hero-cta-wrap:not(.is-revealing) {
 }
 
 .btn-principal:focus-visible {
-  outline: var(--linea) solid var(--tinta);
+  outline: 2px solid var(--foco);
   outline-offset: 3px;
 }
 
@@ -707,7 +704,7 @@ html[data-intro="flying"] .hero-cta-wrap:not(.is-revealing) {
 .proceso-cabeza {
   margin-bottom: var(--cabeza-gap);
   padding-top: var(--espacio-6);
-  border-top: var(--linea) solid var(--divisor);
+  border-top: var(--linea-ancho) solid var(--divisor);
 }
 
 .proceso-cabeza h2 {
@@ -972,7 +969,7 @@ html[data-intro="flying"] .hero-cta-wrap:not(.is-revealing) {
 }
 
 .proceso-indice-btn:focus-visible {
-  outline: 1.5px solid var(--hash-amarillo-pico);
+  outline: 2px solid var(--foco);
   outline-offset: 4px;
   border-radius: 4px;
 }
@@ -1117,7 +1114,7 @@ html[data-intro="flying"] .hero-cta-wrap:not(.is-revealing) {
   gap: var(--espacio-4) 24px;
   margin-bottom: var(--cabeza-gap);
   padding-top: var(--espacio-6);
-  border-top: var(--linea) solid var(--divisor);
+  border-top: var(--linea-ancho) solid var(--divisor);
 }
 
 .nosotros-etiqueta {
@@ -1155,7 +1152,7 @@ html[data-intro="flying"] .hero-cta-wrap:not(.is-revealing) {
 
 .nosotros-tarjeta {
   border-radius: var(--radio-md);
-  border: var(--linea) solid var(--nosotros-borde);
+  border: var(--linea-ancho) solid var(--nosotros-borde);
   background-color: var(--nosotros-tarjeta);
 }
 
@@ -1262,7 +1259,7 @@ html[data-intro="flying"] .hero-cta-wrap:not(.is-revealing) {
 }
 
 .red-boton:focus-visible {
-  outline: var(--linea) solid var(--hash-amarillo-pico);
+  outline: 2px solid var(--foco);
   outline-offset: 3px;
 }
 
@@ -1350,7 +1347,7 @@ html[data-intro="flying"] .hero-cta-wrap:not(.is-revealing) {
   justify-content: space-between;
   gap: var(--espacio-6) var(--espacio-8);
   padding-top: var(--espacio-10);
-  border-top: var(--linea) solid var(--divisor);
+  border-top: var(--linea-ancho) solid var(--divisor);
 }
 
 .footer-marca {
@@ -1386,7 +1383,7 @@ html[data-intro="flying"] .hero-cta-wrap:not(.is-revealing) {
 
 .footer-marca:focus-visible,
 .footer-enlaces a:focus-visible {
-  outline: var(--linea) solid var(--hash-amarillo-pico);
+  outline: 2px solid var(--foco);
   outline-offset: 4px;
   border-radius: 4px;
 }
