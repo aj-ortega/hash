@@ -1,112 +1,150 @@
 /* ==========================================================================
-   Hash · tokens de marca v1.0 (2026)
+   Hash · tokens de marca v2.0 (diciembre 2026) — copia web de brand/tokens/hash-tokens.css
    Importa este archivo una vez, antes de tus estilos.
    Tema claro por defecto; tema oscuro con <html data-theme="oscuro">.
    Fuentes (agrégalo en el <head>):
    <link rel="preconnect" href="https://fonts.googleapis.com">
    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Jost:wght@500..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
    ========================================================================== */
-
+:root, [data-theme="claro"] {
+  --pico: #ffc205;
+  --pico-hover: #f0b400;
+  --on-pico: #000000;
+  --plumaje: #000000;
+  --blanco: #ffffff;
+  --logo-tinta: #000000;
+  --fondo: #f6f7f9;
+  --superficie: #ffffff;
+  --superficie-alt: #eceef2;
+  --tinta: #0b0f14;
+  --tinta-suave: #4a5462;
+  --linea: #dde1e7;
+  --linea-control: #7d8695;
+  --glaciar: #1f4fd8;
+  --glaciar-hover: #1a43b8;
+  --on-glaciar: #ffffff;
+  --glaciar-suave: #e7edff;
+  --exito: #0f7a47;
+  --exito-suave: #e2f5ea;
+  --aviso: #8f5a00;
+  --aviso-suave: #fff3cf;
+  --error: #c42b2b;
+  --error-suave: #fde7e7;
+  --foco: #1f4fd8;
+  --sombra-1: 0 1px 2px rgba(11, 15, 20, 0.06), 0 4px 16px rgba(11, 15, 20, 0.06);
+  --sombra-2: 0 8px 32px rgba(11, 15, 20, 0.14);
+}
+[data-theme="oscuro"] {
+  --logo-tinta: #ffffff;
+  --fondo: #0b0f14;
+  --superficie: #151a21;
+  --superficie-alt: #1e252e;
+  --tinta: #f6f7f9;
+  --tinta-suave: #a7b0bc;
+  --linea: #29313b;
+  --linea-control: #6e7886;
+  --glaciar: #86a8ff;
+  --glaciar-hover: #a9c1ff;
+  --on-glaciar: #0b0f14;
+  --glaciar-suave: #18264a;
+  --exito: #4fd18b;
+  --exito-suave: #0f2e1e;
+  --aviso: #ff9a4d;
+  --aviso-suave: #3a2410;
+  --error: #ff8080;
+  --error-suave: #3a1616;
+  --foco: #86a8ff;
+  --sombra-1: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --sombra-2: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
 :root {
-  /* --- Colores de marca (del logo) ------------------------------------- */
-  --hash-negro-frac: #000000;      /* logo, titulares, texto */
-  --hash-amarillo-pico: #FFC205;   /* pico del logo, botón principal, datos clave */
-  --hash-blanco-pechera: #FFFFFF;  /* fondos, logo en negativo */
-  --hash-noche-polar: #0E1116;     /* fondo oscuro en pantalla */
-
-  /* --- Neutros ---------------------------------------------------------- */
-  --hash-grafito: #262B33;         /* tarjetas en oscuro */
-  --hash-acero: #5A6371;           /* texto suave sobre claro (6.1:1 sobre blanco) */
-  --hash-plata: #98A1AE;           /* texto suave sobre oscuro (7.2:1 sobre Noche Polar) */
-  --hash-niebla: #C9CFD8;          /* líneas y bordes */
-  --hash-hielo: #F1F3F6;           /* fondo claro principal */
-
-  /* --- Estados (solo pantalla, siempre con ícono y palabra) ------------- */
-  --hash-glaciar: #2563EB;         /* enlaces e info   · 5.2:1 sobre blanco */
-  --hash-aurora: #0A7D69;          /* éxito            · 5.1:1 sobre blanco */
-  --hash-ambar: #8A6200;           /* aviso, y amarillo como texto sobre claro · 5.5:1 */
-  --hash-coral: #C93A1F;           /* error            · 5.1:1 sobre blanco */
-
-  /* Variantes de estado para fondos oscuros (extensión del manual) */
-  --hash-glaciar-claro: #7AA2FF;   /* 7.6:1 sobre Noche Polar */
-  --hash-aurora-claro: #3FD9BC;    /* 10.7:1 sobre Noche Polar */
-  --hash-coral-claro: #FF7A5C;     /* 7.4:1 sobre Noche Polar */
-
-  /* --- Tokens de uso: tema claro ---------------------------------------- */
-  --color-fondo: var(--hash-hielo);
-  --color-superficie: var(--hash-blanco-pechera);
-  --color-superficie-invertida: var(--hash-negro-frac);
-  --color-texto: var(--hash-noche-polar);
-  --color-texto-fuerte: var(--hash-negro-frac);
-  --color-texto-suave: var(--hash-acero);
-  --color-borde: var(--hash-niebla);
-  --color-primario: var(--hash-amarillo-pico);       /* fondo del botón principal */
-  --color-sobre-primario: var(--hash-negro-frac);    /* texto sobre amarillo */
-  --color-secundario: var(--hash-negro-frac);
-  --color-sobre-secundario: var(--hash-blanco-pechera);
-  --color-acento-texto: var(--hash-ambar);           /* nunca amarillo como texto sobre claro */
-  --color-enlace: var(--hash-glaciar);
-  --color-exito: var(--hash-aurora);
-  --color-aviso: var(--hash-ambar);
-  --color-error: var(--hash-coral);
-  --color-info: var(--hash-glaciar);
-
-  /* --- Tipografía ------------------------------------------------------- */
-  --font-titulos: 'Sora', system-ui, sans-serif;
-  --font-texto: 'Manrope', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
-
-  --text-display: 3.5rem;    /* 56px · Sora 600 · interlineado 1.08 */
-  --text-titulo-1: 2.5rem;   /* 40px · Sora 600 · 1.1 */
-  --text-titulo-2: 1.75rem;  /* 28px · Sora 600 · 1.15 */
-  --text-titulo-3: 1.375rem; /* 22px · Sora 600 · 1.2 */
-  --text-entradilla: 1.125rem; /* 18px · Manrope 400 · 1.6 */
-  --text-cuerpo: 1rem;       /* 16px · Manrope 400 · 1.6 */
-  --text-pequeno: 0.875rem;  /* 14px · Manrope 500 · 1.55 */
-  --text-etiqueta: 0.75rem;  /* 12px · JetBrains Mono 500 · mayúsculas · tracking 0.14em */
-
-  --tracking-titulos: -0.02em;
-  --tracking-etiqueta: 0.14em;
-
-  /* --- Formas y espacios ------------------------------------------------ */
-  --radio-sm: 8px;
-  --radio-md: 14px;       /* tarjetas */
-  --radio-lg: 22px;       /* ícono de app, paneles grandes */
-  --radio-pill: 999px;    /* botones y etiquetas */
-  --linea: 1.5px;         /* bordes y separadores */
-
   --espacio-1: 4px;
   --espacio-2: 8px;
   --espacio-3: 12px;
   --espacio-4: 16px;
-  --espacio-5: 20px;
   --espacio-6: 24px;
   --espacio-8: 32px;
-  --espacio-10: 40px;
   --espacio-12: 48px;
   --espacio-16: 64px;
-  --espacio-20: 80px;
   --espacio-24: 96px;
+  --radio-sm: 6px;
+  --radio-md: 12px;
+  --radio-lg: 20px;
+  --radio-xl: 32px;
+  --radio-pill: 999px;
+  --logo-min-horizontal: 96px;
+  --logo-min-vertical: 56px;
+  --logo-min-isotipo: 24px;
+  --font-display: "Jost", "Century Gothic", "Avenir Next", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
+.display { font-family: var(--font-display); font-size: 72px; line-height: 76px; font-weight: 700; letter-spacing: -0.02em; }
+.h1 { font-family: var(--font-display); font-size: 56px; line-height: 62px; font-weight: 700; letter-spacing: -0.015em; }
+.h2 { font-family: var(--font-display); font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -0.01em; }
+.h3 { font-family: var(--font-display); font-size: 28px; line-height: 36px; font-weight: 600; }
+.h4 { font-family: var(--font-display); font-size: 22px; line-height: 30px; font-weight: 600; }
+.lead { font-family: var(--font-sans); font-size: 20px; line-height: 32px; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 26px; font-weight: 400; }
+.body-strong { font-family: var(--font-sans); font-size: 16px; line-height: 26px; font-weight: 600; }
+.small { font-family: var(--font-sans); font-size: 14px; line-height: 22px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 600; }
+.caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; }
+.overline { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.08em; }
+.code { font-family: var(--font-mono); font-size: 14px; line-height: 22px; font-weight: 400; }
+.code-sm { font-family: var(--font-mono); font-size: 12px; line-height: 18px; font-weight: 500; }
 
-/* --- Tema oscuro ------------------------------------------------------- */
-[data-theme="oscuro"] {
-  --color-fondo: var(--hash-noche-polar);
-  --color-superficie: var(--hash-grafito);
-  --color-superficie-invertida: var(--hash-blanco-pechera);
-  --color-texto: var(--hash-blanco-pechera);
-  --color-texto-fuerte: var(--hash-blanco-pechera);
-  --color-texto-suave: var(--hash-plata);
-  --color-borde: var(--hash-grafito);
-  --color-primario: var(--hash-amarillo-pico);
-  --color-sobre-primario: var(--hash-negro-frac);
-  --color-secundario: var(--hash-blanco-pechera);
-  --color-sobre-secundario: var(--hash-negro-frac);
-  --color-acento-texto: var(--hash-amarillo-pico);   /* 11.7:1 sobre Noche Polar */
-  --color-enlace: var(--hash-glaciar-claro);
-  --color-exito: var(--hash-aurora-claro);
-  --color-aviso: var(--hash-amarillo-pico);
-  --color-error: var(--hash-coral-claro);
-  --color-info: var(--hash-glaciar-claro);
+/* --------------------------------------------------------------------------
+   Compatibilidad con la v1.0: los nombres antiguos apuntan a la paleta v2.0.
+   Úsalos solo en código existente; en código nuevo usa los tokens de arriba.
+   -------------------------------------------------------------------------- */
+:root {
+  --hash-negro-frac: #000000;
+  --hash-amarillo-pico: #FFC205;
+  --hash-blanco-pechera: #FFFFFF;
+  --hash-noche-polar: #0B0F14;
+  --hash-grafito: #1E252E;
+  --hash-acero: #4A5462;
+  --hash-plata: #A7B0BC;
+  --hash-niebla: #DDE1E7;
+  --hash-hielo: #F6F7F9;
+  --hash-glaciar: #1F4FD8;
+  --hash-aurora: #0F7A47;
+  --hash-ambar: #8F5A00;
+  --hash-coral: #C42B2B;
+  --hash-glaciar-claro: #86A8FF;
+  --hash-aurora-claro: #4FD18B;
+  --hash-coral-claro: #FF8080;
+
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-texto: var(--tinta);
+  --color-texto-suave: var(--tinta-suave);
+  --color-borde: var(--linea);
+  --color-primario: var(--pico);
+  --color-sobre-primario: var(--on-pico);
+  --color-enlace: var(--glaciar);
+  --color-exito: var(--exito);
+  --color-aviso: var(--aviso);
+  --color-error: var(--error);
+  --color-info: var(--glaciar);
+
+  --font-titulos: var(--font-display);
+  --font-texto: var(--font-sans);
+
+  --text-display: 4.5rem;
+  --text-titulo-1: 3.5rem;
+  --text-titulo-2: 2.5rem;
+  --text-titulo-3: 1.375rem;
+  --text-entradilla: 1.25rem;
+  --text-cuerpo: 1rem;
+  --text-pequeno: 0.875rem;
+  --text-etiqueta: 0.75rem;
+  --tracking-titulos: -0.02em;
+  --tracking-etiqueta: 0.08em;
+
+  --espacio-5: 20px;
+  --espacio-10: 40px;
+  --espacio-20: 80px;
 }
