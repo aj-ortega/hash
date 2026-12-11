@@ -17,12 +17,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Jost:wght@500..700&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Jost:wght@600;700&family=Manrope:wght@400;500;600;700&family=Sora:wght@300;400;600;700&display=swap"
     rel="stylesheet">
 
   <script src="/js/tema.js"></script>
   <link rel="stylesheet" href="/css/hash-tokens.css">
   <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/casos.css">
+  <link rel="stylesheet" href="/css/cotizar.css">
 </head>
 
 <body>
@@ -63,13 +65,13 @@
           <a class="nav-link is-current" href="#" aria-current="page" data-nav-noop>inicio</a>
         </li>
         <li>
-          <a class="nav-link" href="#proyectos" data-nav-noop>proyectos</a>
+          <a class="nav-link" href="#casos" data-nav-noop>proyectos</a>
         </li>
         <li>
-          <a class="nav-link" href="#" data-nav-noop>nosotros</a>
+          <a class="nav-link" href="/nosotros">nosotros</a>
         </li>
         <li>
-          <a class="nav-link" href="#" data-nav-noop>contacto</a>
+          <a class="nav-link" href="#contacto" data-nav-noop>contacto</a>
         </li>
       </ul>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="true"
@@ -90,128 +92,310 @@
   </header>
 
   <main id="main-content">
-  <div class="site-canvas">
-    <section class="hero hero-figure" aria-labelledby="hero-title">
-      <div class="hero-intro">
-        <h1 id="hero-title">Tu negocio de siempre, ahora&nbsp;digital<span class="punto">.</span></h1>
-        <p>Llevamos lo que ya hace funcionar a tu negocio a apps, webs y automatizaciones hechas a su medida.
-          Para que venda más, atienda mejor y te quite menos tiempo.</p>
-        <div class="hero-acciones">
-          <a class="btn-principal" href="#contacto" data-nav-noop>
-            <span>Cuéntanos tu idea</span>
-            <svg class="btn-icon btn-icon-lado" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M3.5 8h9M8.75 4.25 12.5 8l-3.75 3.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+    <div class="site-canvas">
+      <section class="hero hero-figure" aria-labelledby="hero-title">
+        <div class="hero-intro">
+          <h1 id="hero-title">Tu negocio de siempre, ahora&nbsp;digital<span class="punto">.</span></h1>
+          <p>Llevamos lo que ya hace funcionar a tu negocio a apps, webs y automatizaciones hechas a su medida.
+            Para que venda más, atienda mejor y te quite menos tiempo.</p>
+          <div class="hero-acciones">
+            <a class="btn-principal" href="#contacto" data-nav-noop>
+              <span>Cuéntanos tu idea</span>
+              <svg class="btn-icon btn-icon-lado" width="16" height="16" viewBox="0 0 16 16" fill="none"
+                aria-hidden="true">
+                <path d="M3.5 8h9M8.75 4.25 12.5 8l-3.75 3.75" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a class="btn-principal btn-secundario" href="#casos" data-nav-noop>
+              <span>Ver proyectos</span>
+            </a>
+          </div>
+        </div>
+        <div class="hero-machine">
+          <div class="hero-video-stage" id="hero-video-stage" role="img"
+            aria-label="Animación: Mi negocio se transforma en una laptop con su tienda en línea"
+            data-claro-intro="/assets/videos/mi-negocio-claro-intro.mp4"
+            data-claro-loop="/assets/videos/mi-negocio-claro-loop.mp4"
+            data-oscuro-intro="/assets/videos/mi-negocio-oscuro-intro.mp4"
+            data-oscuro-loop="/assets/videos/mi-negocio-oscuro-loop.mp4">
+            <video class="hero-video is-front" id="hero-video-a" muted playsinline preload="auto"
+              disablepictureinpicture disableremoteplayback></video>
+            <video class="hero-video" id="hero-video-b" muted playsinline preload="auto" disablepictureinpicture
+              disableremoteplayback></video>
+          </div>
+        </div>
+      </section>
+
+      <div class="hero-cta-wrap">
+        <a class="hero-scroll" href="#proceso" data-nav-noop>
+          <span>Descubre cómo lo hacemos</span>
+          <span class="hero-scroll-flecha" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M8 3v9.5M4 8.75l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
                 stroke-linejoin="round" />
             </svg>
-          </a>
-          <a class="btn-principal btn-secundario" href="#proyectos" data-nav-noop>
-            <span>Ver proyectos</span>
-          </a>
-        </div>
+          </span>
+        </a>
       </div>
-      <div class="hero-machine">
-        <div
-          class="hero-video-stage"
-          id="hero-video-stage"
-          role="img"
-          aria-label="Animación: Mi negocio se transforma en una laptop con su tienda en línea"
-          data-claro-intro="/assets/videos/mi-negocio-claro-intro.mp4"
-          data-claro-loop="/assets/videos/mi-negocio-claro-loop.mp4"
-          data-oscuro-intro="/assets/videos/mi-negocio-oscuro-intro.mp4"
-          data-oscuro-loop="/assets/videos/mi-negocio-oscuro-loop.mp4"
-        >
-          <video
-            class="hero-video is-front"
-            id="hero-video-a"
-            muted
-            playsinline
-            preload="auto"
-            disablepictureinpicture
-            disableremoteplayback
-          ></video>
-          <video
-            class="hero-video"
-            id="hero-video-b"
-            muted
-            playsinline
-            preload="auto"
-            disablepictureinpicture
-            disableremoteplayback
-          ></video>
-        </div>
-      </div>
-    </section>
-
-    <div class="hero-cta-wrap">
-      <a class="hero-scroll" href="#proceso" data-nav-noop>
-        <span>Descubre cómo lo hacemos</span>
-        <span class="hero-scroll-flecha" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M8 3v9.5M4 8.75l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
-        </span>
-      </a>
     </div>
-  </div>
 
     <section class="proceso" id="proceso" aria-labelledby="proceso-titulo">
-      <div class="proceso-pin">
-        <div class="proceso-texto">
+      <div class="proceso-contenedor">
+        <div class="proceso-flujo">
           <header class="proceso-cabeza">
-            <span class="etiqueta">Cómo lo hacemos</span>
-            <h2 id="proceso-titulo">De tu idea a tu negocio funcionando, en cuatro pasos<span class="punto">.</span></h2>
+            <h2 id="proceso-titulo">De tu idea a tu negocio funcionando, en cuatro pasos<span class="punto">.</span>
+            </h2>
+            <p class="proceso-subtitulo">Avanzamos contigo etapa por etapa, con entregables claros desde la primera
+              conversación.</p>
           </header>
-          <ol class="pasos">
-            <li class="paso is-activo" data-inicio="0">
-              <button class="paso-boton" type="button">
-                <span class="paso-numero">01</span>
+
+          <ol class="pasos" id="proceso-pasos">
+            <li class="paso is-activo" data-paso="0" data-salto="0">
+              <div class="paso-riel" aria-hidden="true">
+                <span class="paso-punto"></span>
+              </div>
+              <div class="paso-cuerpo">
+                <span class="paso-numero">01 <span class="paso-total">/ 04</span></span>
                 <h3>Escuchamos</h3>
-              </button>
-              <div class="paso-cuerpo"><div class="paso-cuerpo-in">
-                <p>Nos cuentas cómo funciona tu negocio hoy: qué vendes, qué te quita tiempo y a dónde quieres llegar.</p>
-                <span class="paso-resultado">Un plan claro</span></div>
+                <p>Nos cuentas cómo funciona tu negocio hoy: qué vendes, qué te quita tiempo y a dónde quieres llegar.
+                </p>
+                <span class="paso-resultado">Un plan claro</span>
               </div>
             </li>
-            <li class="paso" data-inicio="6.5">
-              <button class="paso-boton" type="button">
-                <span class="paso-numero">02</span>
+            <li class="paso" data-paso="1" data-salto="2.3">
+              <div class="paso-riel" aria-hidden="true">
+                <span class="paso-punto"></span>
+              </div>
+              <div class="paso-cuerpo">
+                <span class="paso-numero">02 <span class="paso-total">/ 04</span></span>
                 <h3>Diseñamos</h3>
-              </button>
-              <div class="paso-cuerpo"><div class="paso-cuerpo-in">
                 <p>Te mostramos cómo se verá y cómo funcionará antes de programar. Tú apruebas cada pantalla.</p>
-                <span class="paso-resultado">Prototipo para probar</span></div>
+                <span class="paso-resultado">Prototipo para probar</span>
               </div>
             </li>
-            <li class="paso" data-inicio="14.6">
-              <button class="paso-boton" type="button">
-                <span class="paso-numero">03</span>
+            <li class="paso" data-paso="2" data-salto="2.2">
+              <div class="paso-riel" aria-hidden="true">
+                <span class="paso-punto"></span>
+              </div>
+              <div class="paso-cuerpo">
+                <span class="paso-numero">03 <span class="paso-total">/ 04</span></span>
                 <h3>Construimos</h3>
-              </button>
-              <div class="paso-cuerpo"><div class="paso-cuerpo-in">
                 <p>Hacemos tu web, app o tienda por partes, con avances que puedes revisar cada semana.</p>
-                <span class="paso-resultado">Avances cada semana</span></div>
+                <span class="paso-resultado">Avances cada semana</span>
               </div>
             </li>
-            <li class="paso" data-inicio="23.1">
-              <button class="paso-boton" type="button">
-                <span class="paso-numero">04</span>
+            <li class="paso" data-paso="3" data-salto="2.0">
+              <div class="paso-riel" aria-hidden="true">
+                <span class="paso-punto"></span>
+              </div>
+              <div class="paso-cuerpo">
+                <span class="paso-numero">04 <span class="paso-total">/ 04</span></span>
                 <h3>Automatizamos y te acompañamos</h3>
-              </button>
-              <div class="paso-cuerpo"><div class="paso-cuerpo-in">
-                <p>Conectamos asistentes y herramientas que atienden a tus clientes por ti. Después seguimos mejorándolo contigo.</p>
-                <span class="paso-resultado">Tu negocio en línea</span></div>
+                <p>Conectamos asistentes y herramientas que atienden a tus clientes por ti. Después seguimos mejorándolo
+                  contigo.</p>
+                <span class="paso-resultado">Tu negocio en línea</span>
               </div>
             </li>
           </ol>
         </div>
-        <figure class="proceso-escena">
-          <video class="proceso-video" src="/assets/videos/proceso-4-pasos-scrub.mp4" poster="/assets/videos/proceso-4-pasos-poster.jpg" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
-          <div class="proceso-barra" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-        </figure>
+
+        <div class="proceso-visor">
+          <div class="proceso-escena" id="proceso-escena" aria-hidden="true" data-base="/assets/videos/proceso-paso"
+            data-poster-claro="/assets/videos/proceso-4-pasos-claro-poster.webp"
+            data-poster-oscuro="/assets/videos/proceso-4-pasos-oscuro-poster.webp">
+            <video class="proceso-video is-front" id="proceso-video-a" muted playsinline preload="none"
+              disablepictureinpicture disableremoteplayback tabindex="-1"></video>
+            <video class="proceso-video" id="proceso-video-b" muted playsinline preload="none" disablepictureinpicture
+              disableremoteplayback tabindex="-1"></video>
+          </div>
+
+          <nav class="proceso-indice" aria-label="Pasos del proceso">
+            <button class="proceso-indice-btn is-activo" type="button" data-ir-paso="0" aria-current="step">
+              <span class="proceso-indice-num">01</span>
+              <span class="proceso-indice-nombre">Escuchamos</span>
+            </button>
+            <button class="proceso-indice-btn" type="button" data-ir-paso="1">
+              <span class="proceso-indice-num">02</span>
+              <span class="proceso-indice-nombre">Diseñamos</span>
+            </button>
+            <button class="proceso-indice-btn" type="button" data-ir-paso="2">
+              <span class="proceso-indice-num">03</span>
+              <span class="proceso-indice-nombre">Construimos</span>
+            </button>
+            <button class="proceso-indice-btn" type="button" data-ir-paso="3">
+              <span class="proceso-indice-num">04</span>
+              <span class="proceso-indice-nombre">Automatizamos</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="casos" id="casos" aria-labelledby="casos-titulo">
+      <div class="casos-contenedor">
+        <header class="casos-cabeza">
+          <h2 id="casos-titulo">Casos</h2>
+          <div class="casos-filtros" role="group" aria-label="Filtrar por tipo de proyecto" hidden></div>
+        </header>
+        <div class="casos-lista"></div>
+        <p class="casos-vacio" role="status" hidden>Aún no hay casos publicados en esta categoría. <button class="casos-ver-todos" type="button">Ver todos</button></p>
+      </div>
+    </section>
+
+    <section class="cotizar" id="contacto" aria-labelledby="cotizar-titulo" tabindex="-1">
+      <div class="cotizar-pagina">
+      <div class="cotizar-contenedor">
+        <div class="cotizar-cabeza">
+          <p class="cotizar-antetitulo">Cotiza tu proyecto</p>
+          <h2 id="cotizar-titulo">Cuéntanos qué quieres resolver.</h2>
+          <p class="cotizar-entrada">Te respondemos con una propuesta clara: qué haríamos, cuánto tarda y cuánto cuesta. Sin letra chica.</p>
+        </div>
+
+        <div class="cotizar-tarjeta">
+          <form class="cotizar-form" action="/api/contacto" method="post" novalidate aria-labelledby="cotizar-titulo">
+            <div class="cotizar-fila">
+              <div class="cotizar-campo">
+                <label for="c-nombre">Nombre <span aria-hidden="true">*</span></label>
+                <input id="c-nombre" name="nombre" type="text" autocomplete="name" maxlength="120" required aria-required="true">
+                <p class="cotizar-error" id="c-nombre-error" hidden></p>
+              </div>
+              <div class="cotizar-campo">
+                <label for="c-correo">Correo <span aria-hidden="true">*</span></label>
+                <input id="c-correo" name="correo" type="email" autocomplete="email" inputmode="email" maxlength="200" required aria-required="true">
+                <p class="cotizar-error" id="c-correo-error" hidden></p>
+              </div>
+            </div>
+
+            <div class="cotizar-campo">
+              <label for="c-telefono">WhatsApp o teléfono <span class="cotizar-opcional">(opcional)</span></label>
+              <input id="c-telefono" name="telefono" type="tel" autocomplete="tel" maxlength="40">
+            </div>
+
+            <fieldset class="cotizar-servicios">
+              <legend>¿Qué necesitas?</legend>
+              <div class="cotizar-chips">
+                <label class="cotizar-chip">
+                  <input class="cotizar-oculto" type="checkbox" name="servicios" value="sitio-web">
+                  <span class="cotizar-chip-cara"><svg class="cotizar-chip-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sitio web</span>
+                </label>
+                <label class="cotizar-chip">
+                  <input class="cotizar-oculto" type="checkbox" name="servicios" value="app">
+                  <span class="cotizar-chip-cara"><svg class="cotizar-chip-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>App</span>
+                </label>
+                <label class="cotizar-chip">
+                  <input class="cotizar-oculto" type="checkbox" name="servicios" value="automatizacion">
+                  <span class="cotizar-chip-cara"><svg class="cotizar-chip-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Automatización</span>
+                </label>
+                <label class="cotizar-chip">
+                  <input class="cotizar-oculto" type="checkbox" name="servicios" value="ia">
+                  <span class="cotizar-chip-cara"><svg class="cotizar-chip-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>IA</span>
+                </label>
+                <label class="cotizar-chip">
+                  <input class="cotizar-oculto" type="checkbox" name="servicios" value="sistema">
+                  <span class="cotizar-chip-cara"><svg class="cotizar-chip-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sistema a la medida</span>
+                </label>
+                <label class="cotizar-chip">
+                  <input class="cotizar-oculto" type="checkbox" name="servicios" value="no-seguro">
+                  <span class="cotizar-chip-cara"><svg class="cotizar-chip-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Aún no estoy seguro</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="cotizar-campo">
+              <label for="c-mensaje">Cuéntanos de tu proyecto <span aria-hidden="true">*</span></label>
+              <textarea id="c-mensaje" name="mensaje" rows="6" minlength="20" maxlength="5000" required aria-required="true" placeholder="Ej.: Tengo una tienda y quiero recibir pedidos en línea y responder WhatsApp más rápido."></textarea>
+              <p class="cotizar-error" id="c-mensaje-error" hidden></p>
+            </div>
+
+            <!-- honeypot: invisible para personas; si llega lleno, es un bot -->
+            <div class="cotizar-trampa" aria-hidden="true">
+              <label for="c-sitio-web">Deja este campo vacío</label>
+              <input id="c-sitio-web" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="cotizar-alerta cotizar-alerta-error" role="alert" hidden>
+              <svg class="cotizar-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+              <p>No pudimos enviar tu solicitud. Intenta de nuevo o escríbenos por WhatsApp. <a data-whatsapp target="_blank" rel="noopener noreferrer" hidden>Abrir WhatsApp<span class="cotizar-oculto"> (se abre en otra pestaña)</span></a></p>
+            </div>
+
+            <p class="cotizar-legal">Al enviar, aceptas que te contactemos sobre tu proyecto.</p>
+            <div class="cotizar-acciones">
+              <button class="cotizar-enviar" type="submit">Enviar solicitud</button>
+              <a class="cotizar-whatsapp" data-whatsapp data-siempre target="_blank" rel="noopener noreferrer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                Escribir por WhatsApp<span class="cotizar-oculto"> (se abre en otra pestaña)</span>
+              </a>
+            </div>
+          </form>
+
+          <div class="cotizar-exito" role="status" hidden>
+            <span class="cotizar-exito-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <h3 tabindex="-1">Listo, recibimos tu solicitud.</h3>
+            <p>Te escribimos pronto para agendar una llamada.</p>
+            <div class="cotizar-exito-enlaces">
+              <a href="#" data-nav-noop>Volver al inicio</a>
+              <a href="#casos" data-nav-noop>Ver proyectos</a>
+            </div>
+          </div>
+        </div>
+
+        <ul class="cotizar-canales">
+          <li class="cotizar-canal" data-canal="correo" hidden>
+            <span class="cotizar-canal-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+            <span><span class="cotizar-canal-etiqueta">Correo</span><a class="cotizar-canal-valor" data-valor></a></span>
+          </li>
+          <li class="cotizar-canal" data-canal="ubicacion" hidden>
+            <span class="cotizar-canal-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <span><span class="cotizar-canal-etiqueta">Ubicación</span><span class="cotizar-canal-valor" data-valor></span></span>
+          </li>
+          <li class="cotizar-canal" data-canal="horario" hidden>
+            <span class="cotizar-canal-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+            <span><span class="cotizar-canal-etiqueta">Horario</span><span class="cotizar-canal-valor" data-valor></span></span>
+          </li>
+        </ul>
+
+        <div class="cotizar-despues">
+          <h3>Qué pasa después</h3>
+          <ol>
+            <li><span class="cotizar-paso" aria-hidden="true">01</span>Leemos tu mensaje y te escribimos.</li>
+            <li><span class="cotizar-paso" aria-hidden="true">02</span>Agendamos una llamada para entender tu negocio.</li>
+            <li><span class="cotizar-paso" aria-hidden="true">03</span>Te enviamos una propuesta con alcance, tiempos y costo.</li>
+          </ol>
+        </div>
+      </div>
       </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-contenedor">
+      <div class="footer-fila">
+        <a class="footer-marca" href="#" aria-label="Hash — Inicio" data-nav-noop>
+          <img class="logo-claro" src="/assets/logos/hash-logo-horizontal-color.svg" alt="" width="2836" height="1012">
+          <img class="logo-oscuro" src="/assets/logos/hash-logo-horizontal-negativo.svg" alt="" width="2836"
+            height="1012">
+        </a>
+        <nav aria-label="Pie de página">
+          <ul class="footer-enlaces">
+            <li><a href="#proceso" data-nav-noop>Proceso</a></li>
+            <li><a href="#casos" data-nav-noop>Proyectos</a></li>
+            <li><a href="/nosotros">Nosotros</a></li>
+            <li><a href="#contacto" data-nav-noop>Contacto</a></li>
+            <li><a href="[URL_LINKEDIN]" target="_blank" rel="noopener noreferrer">LinkedIn <span
+                  aria-hidden="true">↗</span></a></li>
+            <li><a href="[URL_INSTAGRAM]" target="_blank" rel="noopener noreferrer">Instagram <span
+                  aria-hidden="true">↗</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-legal">
+        <p>© 2026 Hash</p>
+        <p>Tecnología de etiqueta</p>
+      </div>
+    </div>
+  </footer>
+
 
   <div class="intro-stage" id="intro-stage" aria-hidden="true">
     <div class="intro-frame" id="intro-frame">
@@ -243,6 +427,10 @@
   <script type="module" src="/js/intro.js"></script>
   <script type="module" src="/js/hero-video.js"></script>
   <script type="module" src="/js/proceso.js"></script>
+  <script type="module" src="/js/casos.js"></script>
+  <script type="module" src="/js/contacto.js"></script>
+  <script type="module" src="/js/cotizar.js"></script>
+  <script type="module" src="/js/firebase.js"></script>
 </body>
 
 </html>

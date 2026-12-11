@@ -46,25 +46,92 @@ let isComplete = false;
 let activeAnimation = null;
 
 function setupNavInteractions() {
+  const navLinks = [...document.querySelectorAll('.nav-link')];
+
+  const setCurrentNav = (href) => {
+    navLinks.forEach((item) => {
+      const match = item.getAttribute('href') === href;
+      item.classList.toggle('is-current', match);
+      if (match) item.setAttribute('aria-current', 'page');
+      else item.removeAttribute('aria-current');
+    });
+  };
+
   document.querySelectorAll('[data-nav-noop]').forEach((link) => {
     link.addEventListener('click', (event) => {
       event.preventDefault();
       const href = link.getAttribute('href') || '';
-      const target =
-        href.startsWith('#') && href.length > 1
-          ? document.querySelector(href)
-          : null;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       if (navToggle && navList?.classList.contains('is-open')) {
         closeMobileMenu();
       }
 
+      if (href === '#') {
+        setCurrentNav('#');
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        return;
+      }
+
+      const target =
+        href.startsWith('#') && href.length > 1
+          ? document.querySelector(href)
+          : null;
+
       if (target) {
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (navLinks.some((item) => item.getAttribute('href') === href)) {
+          setCurrentNav(href);
+        }
+        target.focus({ preventScroll: true });
         target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       }
     });
   });
+
+  // Evita navegar a URLs marcador como [URL_LINKEDIN], [WHATSAPP] o [CORREO] en vista local
+  document.querySelectorAll('a[href*="["]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const contacto = document.getElementById('contacto');
+      if (contacto && !contacto.contains(link)) {
+        contacto.focus({ preventScroll: true });
+        contacto.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Sincroniza el enlace activo en el navbar según la sección en lectura
+  const observedTargets = [
+    { el: document.querySelector('.hero'), href: '#' },
+    { el: document.getElementById('casos'), href: '#casos' },
+    { el: document.getElementById('nosotros'), href: '#nosotros' },
+    { el: document.getElementById('contacto'), href: '#contacto' },
+  ].filter((item) => item.el);
+
+  // solo en el inicio: en /nosotros el enlace activo es fijo
+  if (heroSection && observedTargets.length && 'IntersectionObserver' in window) {
+    const visibleRatios = new Map();
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          visibleRatios.set(entry.target, entry.isIntersecting ? entry.intersectionRatio : 0);
+        }
+        let best = null;
+        let bestRatio = 0;
+        for (const item of observedTargets) {
+          const ratio = visibleRatios.get(item.el) || 0;
+          if (ratio > bestRatio) {
+            bestRatio = ratio;
+            best = item;
+          }
+        }
+        if (best) setCurrentNav(best.href);
+      },
+      { threshold: [0.15, 0.35, 0.6] }
+    );
+    observedTargets.forEach((item) => navObserver.observe(item.el));
+  }
 
   if (navToggle && navList) {
     navToggle.addEventListener('click', () => {
@@ -308,6 +375,23 @@ function initIntro() {
       finishIntro();
     }
   }, { passive: true });
+}
+
+// "Descubre cómo lo hacemos" desaparece al pasar la mitad de la pantalla y vuelve al subir
+const heroScroll = document.querySelector('.hero-scroll');
+if (heroScroll) {
+  let pendiente = false;
+  const actualizar = () => {
+    pendiente = false;
+    heroScroll.classList.toggle('is-oculto', window.scrollY > window.innerHeight / 2);
+  };
+  window.addEventListener('scroll', () => {
+    if (!pendiente) {
+      pendiente = true;
+      requestAnimationFrame(actualizar);
+    }
+  }, { passive: true });
+  actualizar();
 }
 
 initIntro();
