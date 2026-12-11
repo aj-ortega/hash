@@ -1,362 +1,457 @@
 {
-  "$description": "Hash · tokens de marca v1.0 (2026). Formato Design Tokens (W3C DTCG).",
-  "color": {
-    "marca": {
-      "negro-frac": {
-        "$type": "color",
-        "$value": "#000000",
-        "$description": "Logo, titulares y texto. CMYK 0 0 0 100; fondos grandes 60 40 40 100."
-      },
-      "amarillo-pico": {
-        "$type": "color",
-        "$value": "#FFC205",
-        "$description": "Pico del logo, botón principal y datos clave. RGB 255 194 5 · CMYK 0 24 98 0 (aprox.). Nunca como texto sobre fondo claro."
-      },
-      "blanco-pechera": {
-        "$type": "color",
-        "$value": "#FFFFFF",
-        "$description": "Fondos y logo en negativo."
-      },
-      "noche-polar": {
-        "$type": "color",
-        "$value": "#0E1116",
-        "$description": "Fondo oscuro en pantalla. RGB 14 17 22 · CMYK 36 23 0 91 (aprox.)."
-      }
+ "name": "Hash",
+ "version": 1,
+ "color": {
+  "themes": [
+   {
+    "id": "claro",
+    "name": "Claro"
+   },
+   {
+    "id": "oscuro",
+    "name": "Oscuro"
+   }
+  ],
+  "tokens": [
+   {
+    "name": "pico",
+    "value": "#FFC205",
+    "usage": "Amarillo Hash, el pico del isotipo. RGB 255 194 5. Relleno del botón primario, resaltados y el pico del logo; máximo un elemento en amarillo por vista (~10% de la composición). Nunca como texto ni como línea fina sobre `fondo`, `superficie` o blanco (1.5–1.6:1). Sobre `fondo` oscuro sí puede ser texto (11.9:1)."
+   },
+   {
+    "name": "pico-hover",
+    "value": "#F0B400",
+    "usage": "Estado hover/presionado del botón primario. Texto `on-pico` encima (11.2:1)."
+   },
+   {
+    "name": "on-pico",
+    "value": "#000000",
+    "usage": "Texto e íconos sobre `pico` y `pico-hover` (13.0:1 y 11.2:1), en ambos temas."
+   },
+   {
+    "name": "plumaje",
+    "value": "#000000",
+    "usage": "Negro Hash del logo. RGB 0 0 0. Tinta del logo positivo y paneles de marca a sangre en el tema claro. En el tema oscuro no lo uses como bloque sobre `fondo` (1.1:1): usa `tinta`."
+   },
+   {
+    "name": "blanco",
+    "value": "#FFFFFF",
+    "usage": "Tinta del logo negativo y monocromo blanco. Texto sobre `plumaje` (21:1) y sobre `glaciar` en el tema claro (6.6:1)."
+   },
+   {
+    "name": "logo-tinta",
+    "value": {
+     "claro": "#000000",
+     "oscuro": "#FFFFFF"
     },
-    "neutro": {
-      "grafito": {
-        "$type": "color",
-        "$value": "#262B33",
-        "$description": "Tarjetas en modo oscuro."
-      },
-      "acero": {
-        "$type": "color",
-        "$value": "#5A6371",
-        "$description": "Texto suave sobre claro (6.1:1 sobre blanco)."
-      },
-      "plata": {
-        "$type": "color",
-        "$value": "#98A1AE",
-        "$description": "Texto suave sobre oscuro (7.2:1 sobre Noche Polar)."
-      },
-      "niebla": {
-        "$type": "color",
-        "$value": "#C9CFD8",
-        "$description": "Líneas y bordes."
-      },
-      "hielo": {
-        "$type": "color",
-        "$value": "#F1F3F6",
-        "$description": "Fondo claro principal."
-      }
+    "usage": "Color de las piezas negras del logo según el tema: negro en claro (logo positivo), blanco en oscuro (logo negativo). El pico siempre `pico`."
+   },
+   {
+    "name": "fondo",
+    "value": {
+     "claro": "#F6F7F9",
+     "oscuro": "#0B0F14"
     },
-    "estado": {
-      "glaciar": {
-        "$type": "color",
-        "$value": "#2563EB",
-        "$description": "Enlaces e info (5.2:1 sobre blanco)."
-      },
-      "aurora": {
-        "$type": "color",
-        "$value": "#0A7D69",
-        "$description": "Éxito (5.1:1 sobre blanco)."
-      },
-      "ambar": {
-        "$type": "color",
-        "$value": "#8A6200",
-        "$description": "Aviso; también el amarillo como texto sobre claro (5.5:1)."
-      },
-      "coral": {
-        "$type": "color",
-        "$value": "#C93A1F",
-        "$description": "Error (5.1:1 sobre blanco)."
-      },
-      "glaciar-claro": {
-        "$type": "color",
-        "$value": "#7AA2FF",
-        "$description": "Enlaces e info sobre oscuro (extensión del manual)."
-      },
-      "aurora-claro": {
-        "$type": "color",
-        "$value": "#3FD9BC",
-        "$description": "Éxito sobre oscuro (extensión del manual)."
-      },
-      "coral-claro": {
-        "$type": "color",
-        "$value": "#FF7A5C",
-        "$description": "Error sobre oscuro (extensión del manual)."
-      }
-    }
+    "usage": "Fondo de página. Claro “Nieve”, oscuro “Noche polar”."
+   },
+   {
+    "name": "superficie",
+    "value": {
+     "claro": "#FFFFFF",
+     "oscuro": "#151A21"
+    },
+    "usage": "Tarjetas, menús, modales y campos sobre `fondo`."
+   },
+   {
+    "name": "superficie-alt",
+    "value": {
+     "claro": "#ECEEF2",
+     "oscuro": "#1E252E"
+    },
+    "usage": "Bandas de sección, filas alternas, hover de elementos neutros, etiqueta neutra."
+   },
+   {
+    "name": "tinta",
+    "value": {
+     "claro": "#0B0F14",
+     "oscuro": "#F6F7F9"
+    },
+    "usage": "Texto principal y títulos sobre `fondo`, `superficie`, `superficie-alt` y todos los `*-suave` (claro 16.3–19.2:1; oscuro 13.4–17.9:1)."
+   },
+   {
+    "name": "tinta-suave",
+    "value": {
+     "claro": "#4A5462",
+     "oscuro": "#A7B0BC"
+    },
+    "usage": "Texto secundario, descripciones, metadatos y placeholders sobre `fondo`, `superficie` y `superficie-alt` (claro 6.6–7.7:1; oscuro 7.1–8.8:1)."
+   },
+   {
+    "name": "linea",
+    "value": {
+     "claro": "#DDE1E7",
+     "oscuro": "#29313B"
+    },
+    "usage": "Divisores y bordes decorativos de tarjetas. No identifica controles (1.3:1): para eso `linea-control`."
+   },
+   {
+    "name": "linea-control",
+    "value": {
+     "claro": "#7D8695",
+     "oscuro": "#6E7886"
+    },
+    "usage": "Borde de campos, checkboxes y controles sobre `fondo`, `superficie` y `superficie-alt` (claro 3.2–3.7:1; oscuro 3.5–4.3:1)."
+   },
+   {
+    "name": "glaciar",
+    "value": {
+     "claro": "#1F4FD8",
+     "oscuro": "#86A8FF"
+    },
+    "usage": "Color de acento, complementario del pico. Enlaces, botones secundarios de producto, gráficos y estado “info”. Texto sobre `fondo`, `superficie`, `superficie-alt` y `glaciar-suave` (claro 5.7–6.6:1; oscuro 6.4–8.3:1)."
+   },
+   {
+    "name": "glaciar-hover",
+    "value": {
+     "claro": "#1A43B8",
+     "oscuro": "#A9C1FF"
+    },
+    "usage": "Hover de enlaces y rellenos `glaciar`."
+   },
+   {
+    "name": "on-glaciar",
+    "value": {
+     "claro": "#FFFFFF",
+     "oscuro": "#0B0F14"
+    },
+    "usage": "Texto sobre relleno `glaciar` (claro 6.6:1, oscuro 8.3:1)."
+   },
+   {
+    "name": "glaciar-suave",
+    "value": {
+     "claro": "#E7EDFF",
+     "oscuro": "#18264A"
+    },
+    "usage": "Fondo de alerta y etiqueta “info”, celdas destacadas, selección."
+   },
+   {
+    "name": "exito",
+    "value": {
+     "claro": "#0F7A47",
+     "oscuro": "#4FD18B"
+    },
+    "usage": "Texto, ícono y borde de éxito sobre `fondo`, `superficie`, `superficie-alt` y `exito-suave` (claro 4.6–5.4:1; oscuro 7.6–9.9:1). Acompáñalo siempre de ícono y palabra."
+   },
+   {
+    "name": "exito-suave",
+    "value": {
+     "claro": "#E2F5EA",
+     "oscuro": "#0F2E1E"
+    },
+    "usage": "Fondo de alerta y etiqueta de éxito."
+   },
+   {
+    "name": "aviso",
+    "value": {
+     "claro": "#8F5A00",
+     "oscuro": "#FF9A4D"
+    },
+    "usage": "Texto, ícono y borde de advertencia sobre `fondo`, `superficie`, `superficie-alt` y `aviso-suave`. Es ámbar, no el `pico`: el amarillo de marca no significa “cuidado”."
+   },
+   {
+    "name": "aviso-suave",
+    "value": {
+     "claro": "#FFF3CF",
+     "oscuro": "#3A2410"
+    },
+    "usage": "Fondo de alerta y etiqueta de advertencia."
+   },
+   {
+    "name": "error",
+    "value": {
+     "claro": "#C42B2B",
+     "oscuro": "#FF8080"
+    },
+    "usage": "Texto, ícono y borde de error sobre `fondo`, `superficie`, `superficie-alt` y `error-suave` (claro 4.8–5.6:1; oscuro 6.4–7.9:1). Éxito y error tienen luminosidad parecida: nunca los distingas solo por color, siempre con ícono y palabra."
+   },
+   {
+    "name": "error-suave",
+    "value": {
+     "claro": "#FDE7E7",
+     "oscuro": "#3A1616"
+    },
+    "usage": "Fondo de alerta y etiqueta de error."
+   },
+   {
+    "name": "foco",
+    "value": {
+     "claro": "#1F4FD8",
+     "oscuro": "#86A8FF"
+    },
+    "usage": "Anillo de foco de teclado: 2px de separación en `fondo` y luego 2px sólidos de `foco` (claro 5.7–6.6:1, oscuro 7.5–8.3:1 sobre todas las superficies; nunca el pico)."
+   }
+  ]
+ },
+ "type": {
+  "fonts": [],
+  "families": {
+   "display": "\"Jost\", \"Century Gothic\", \"Avenir Next\", system-ui, sans-serif",
+   "sans": "\"DM Sans\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+   "mono": "\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
   },
-  "tema": {
-    "claro": {
-      "fondo": {
-        "$type": "color",
-        "$value": "{color.neutro.hielo}",
-        "$description": "Fondo de página."
-      },
-      "superficie": {
-        "$type": "color",
-        "$value": "{color.marca.blanco-pechera}",
-        "$description": "Tarjetas y paneles."
-      },
-      "texto": {
-        "$type": "color",
-        "$value": "{color.marca.noche-polar}",
-        "$description": "Texto principal."
-      },
-      "texto-suave": {
-        "$type": "color",
-        "$value": "{color.neutro.acero}",
-        "$description": "Texto secundario."
-      },
-      "borde": {
-        "$type": "color",
-        "$value": "{color.neutro.niebla}",
-        "$description": "Bordes."
-      },
-      "primario": {
-        "$type": "color",
-        "$value": "{color.marca.amarillo-pico}",
-        "$description": "Fondo del botón principal; texto encima en Negro Frac."
-      },
-      "acento-texto": {
-        "$type": "color",
-        "$value": "{color.estado.ambar}",
-        "$description": "Acento cuando va como texto."
-      },
-      "enlace": {
-        "$type": "color",
-        "$value": "{color.estado.glaciar}",
-        "$description": "Enlaces."
-      }
+  "groups": [
+   {
+    "name": "Títulos",
+    "family": "display",
+    "styles": [
+     {
+      "name": "display",
+      "fontSize": "72px",
+      "lineHeight": "76px",
+      "fontWeight": 700,
+      "letterSpacing": "-0.02em",
+      "sample": "Tu negocio, en automático.",
+      "usage": "Solo el titular del hero, una vez por página. Móvil: 44/48px."
+     },
+     {
+      "name": "h1",
+      "fontSize": "56px",
+      "lineHeight": "62px",
+      "fontWeight": 700,
+      "letterSpacing": "-0.015em",
+      "sample": "Software a la medida de tu empresa",
+      "usage": "Título de página. Móvil: 36/42px."
+     },
+     {
+      "name": "h2",
+      "fontSize": "40px",
+      "lineHeight": "48px",
+      "fontWeight": 600,
+      "letterSpacing": "-0.01em",
+      "sample": "Automatiza lo repetitivo",
+      "usage": "Título de sección. Móvil: 30/36px."
+     },
+     {
+      "name": "h3",
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": 600,
+      "sample": "IA que entiende tu negocio",
+      "usage": "Subsección y título de tarjeta grande. Móvil: 24/30px."
+     },
+     {
+      "name": "h4",
+      "fontSize": "22px",
+      "lineHeight": "30px",
+      "fontWeight": 600,
+      "sample": "Desarrollo en la nube",
+      "usage": "Título de tarjeta y de bloque. Móvil: 20/28px."
+     }
+    ]
+   },
+   {
+    "name": "Texto",
+    "family": "sans",
+    "styles": [
+     {
+      "name": "lead",
+      "fontSize": "20px",
+      "lineHeight": "32px",
+      "fontWeight": 400,
+      "sample": "Diseñamos apps, webs y automatizaciones para pymes que quieren crecer sin complicarse.",
+      "usage": "Párrafo de entrada bajo `display` o `h1`. Móvil: 18/28px."
+     },
+     {
+      "name": "body",
+      "fontSize": "16px",
+      "lineHeight": "26px",
+      "fontWeight": 400,
+      "sample": "Conectamos tus herramientas para que los datos viajen solos y tu equipo se enfoque en vender.",
+      "usage": "Texto corrido. Nunca menos de 16px en móvil. Línea de 60–75 caracteres."
+     },
+     {
+      "name": "body-strong",
+      "fontSize": "16px",
+      "lineHeight": "26px",
+      "fontWeight": 600,
+      "sample": "Sin letra chica.",
+      "usage": "Énfasis dentro de `body`. No uses cursiva para enfatizar."
+     },
+     {
+      "name": "small",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "fontWeight": 400,
+      "sample": "Respondemos en horario laboral de lunes a viernes.",
+      "usage": "Notas, ayudas de formulario, pies de tarjeta."
+     },
+     {
+      "name": "label",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": 600,
+      "sample": "Correo de trabajo",
+      "usage": "Etiquetas de formulario y navegación. Botones usan 16px con este peso."
+     },
+     {
+      "name": "caption",
+      "fontSize": "12px",
+      "lineHeight": "16px",
+      "fontWeight": 500,
+      "sample": "Actualizado el 6 de diciembre de 2026",
+      "usage": "Leyendas de imagen, fechas, metadatos."
+     },
+     {
+      "name": "overline",
+      "fontSize": "12px",
+      "lineHeight": "16px",
+      "fontWeight": 700,
+      "letterSpacing": "0.08em",
+      "sample": "AUTOMATIZACIÓN",
+      "usage": "Antetítulo sobre `h2`/`h3`, en MAYÚSCULAS (text-transform: uppercase). Única excepción a las mayúsculas sostenidas."
+     }
+    ]
+   },
+   {
+    "name": "Código",
+    "family": "mono",
+    "styles": [
+     {
+      "name": "code",
+      "fontSize": "14px",
+      "lineHeight": "22px",
+      "fontWeight": 400,
+      "sample": "POST /api/v1/automatizaciones",
+      "usage": "Bloques de código, endpoints, documentación técnica."
+     },
+     {
+      "name": "code-sm",
+      "fontSize": "12px",
+      "lineHeight": "18px",
+      "fontWeight": 500,
+      "sample": "v2.4.1 · nube",
+      "usage": "Etiquetas técnicas, versiones, código en línea dentro de `small`."
+     }
+    ]
+   }
+  ]
+ },
+ "spacing": {
+  "tokens": [
+   {
+    "name": "espacio-1",
+    "value": "4px",
+    "usage": "Separación ícono–texto mínima, ajustes finos."
+   },
+   {
+    "name": "espacio-2",
+    "value": "8px",
+    "usage": "Gap ícono–texto en botones y etiquetas."
+   },
+   {
+    "name": "espacio-3",
+    "value": "12px",
+    "usage": "Gap entre botones y entre campos en línea."
+   },
+   {
+    "name": "espacio-4",
+    "value": "16px",
+    "usage": "Padding de alertas y campos; gutter móvil."
+   },
+   {
+    "name": "espacio-6",
+    "value": "24px",
+    "usage": "Padding de tarjetas; padding horizontal del botón; gutter desktop."
+   },
+   {
+    "name": "espacio-8",
+    "value": "32px",
+    "usage": "Separación entre tarjetas y bloques."
+   },
+   {
+    "name": "espacio-12",
+    "value": "48px",
+    "usage": "Separación entre título de sección y contenido."
+   },
+   {
+    "name": "espacio-16",
+    "value": "64px",
+    "usage": "Padding vertical de sección en móvil."
+   },
+   {
+    "name": "espacio-24",
+    "value": "96px",
+    "usage": "Padding vertical de sección en desktop."
+   }
+  ]
+ },
+ "radius": {
+  "tokens": [
+   {
+    "name": "radio-sm",
+    "value": "6px",
+    "usage": "Checkboxes, código en línea, miniaturas."
+   },
+   {
+    "name": "radio-md",
+    "value": "12px",
+    "usage": "Campos de formulario, alertas, menús."
+   },
+   {
+    "name": "radio-lg",
+    "value": "20px",
+    "usage": "Tarjetas."
+   },
+   {
+    "name": "radio-xl",
+    "value": "32px",
+    "usage": "Paneles hero, bloques de color grandes, contenedores de imagen."
+   },
+   {
+    "name": "radio-pill",
+    "value": "999px",
+    "usage": "Botones, etiquetas y chips: terminan en semicírculo como los fustes del isotipo."
+   }
+  ]
+ },
+ "shadow": {
+  "tokens": [
+   {
+    "name": "sombra-1",
+    "value": {
+     "claro": "0 1px 2px rgba(11, 15, 20, 0.06), 0 4px 16px rgba(11, 15, 20, 0.06)",
+     "oscuro": "0 1px 2px rgba(0, 0, 0, 0.5)"
     },
-    "oscuro": {
-      "fondo": {
-        "$type": "color",
-        "$value": "{color.marca.noche-polar}",
-        "$description": "Fondo de página."
-      },
-      "superficie": {
-        "$type": "color",
-        "$value": "{color.neutro.grafito}",
-        "$description": "Tarjetas y paneles."
-      },
-      "texto": {
-        "$type": "color",
-        "$value": "{color.marca.blanco-pechera}",
-        "$description": "Texto principal."
-      },
-      "texto-suave": {
-        "$type": "color",
-        "$value": "{color.neutro.plata}",
-        "$description": "Texto secundario."
-      },
-      "borde": {
-        "$type": "color",
-        "$value": "{color.neutro.grafito}",
-        "$description": "Bordes."
-      },
-      "primario": {
-        "$type": "color",
-        "$value": "{color.marca.amarillo-pico}",
-        "$description": "Fondo del botón principal; texto encima en Negro Frac."
-      },
-      "acento-texto": {
-        "$type": "color",
-        "$value": "{color.marca.amarillo-pico}",
-        "$description": "Acento como texto (11.7:1)."
-      },
-      "enlace": {
-        "$type": "color",
-        "$value": "{color.estado.glaciar-claro}",
-        "$description": "Enlaces."
-      }
-    }
-  },
-  "fuente": {
-    "titulos": {
-      "$type": "fontFamily",
-      "$value": [
-        "Sora",
-        "system-ui",
-        "sans-serif"
-      ]
+    "usage": "Tarjetas en reposo. Opcional: el borde `linea` ya separa."
+   },
+   {
+    "name": "sombra-2",
+    "value": {
+     "claro": "0 8px 32px rgba(11, 15, 20, 0.14)",
+     "oscuro": "0 8px 32px rgba(0, 0, 0, 0.6)"
     },
-    "texto": {
-      "$type": "fontFamily",
-      "$value": [
-        "Manrope",
-        "system-ui",
-        "sans-serif"
-      ]
-    },
-    "mono": {
-      "$type": "fontFamily",
-      "$value": [
-        "JetBrains Mono",
-        "ui-monospace",
-        "monospace"
-      ]
-    }
-  },
-  "tipografia": {
-    "display": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{fuente.titulos}",
-        "fontWeight": 600,
-        "fontSize": "56px",
-        "lineHeight": 1.08,
-        "letterSpacing": "-0.02em"
-      }
-    },
-    "titulo-1": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{fuente.titulos}",
-        "fontWeight": 600,
-        "fontSize": "40px",
-        "lineHeight": 1.1,
-        "letterSpacing": "-0.02em"
-      }
-    },
-    "titulo-2": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{fuente.titulos}",
-        "fontWeight": 600,
-        "fontSize": "28px",
-        "lineHeight": 1.15,
-        "letterSpacing": "-0.01em"
-      }
-    },
-    "titulo-3": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{fuente.titulos}",
-        "fontWeight": 600,
-        "fontSize": "22px",
-        "lineHeight": 1.2,
-        "letterSpacing": "0"
-      }
-    },
-    "entradilla": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{fuente.texto}",
-        "fontWeight": 400,
-        "fontSize": "18px",
-        "lineHeight": 1.6,
-        "letterSpacing": "0"
-      }
-    },
-    "cuerpo": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{fuente.texto}",
-        "fontWeight": 400,
-        "fontSize": "16px",
-        "lineHeight": 1.6,
-        "letterSpacing": "0"
-      }
-    },
-    "pequeno": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{fuente.texto}",
-        "fontWeight": 500,
-        "fontSize": "14px",
-        "lineHeight": 1.55,
-        "letterSpacing": "0"
-      }
-    },
-    "etiqueta": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{fuente.mono}",
-        "fontWeight": 500,
-        "fontSize": "12px",
-        "lineHeight": 1.4,
-        "letterSpacing": "0.14em"
-      },
-      "$description": "En mayúsculas."
-    }
-  },
-  "radio": {
-    "sm": {
-      "$type": "dimension",
-      "$value": "8px"
-    },
-    "md": {
-      "$type": "dimension",
-      "$value": "14px",
-      "$description": "Tarjetas"
-    },
-    "lg": {
-      "$type": "dimension",
-      "$value": "22px",
-      "$description": "Ícono de app"
-    },
-    "pill": {
-      "$type": "dimension",
-      "$value": "999px",
-      "$description": "Botones y etiquetas"
-    }
-  },
-  "linea": {
-    "$type": "dimension",
-    "$value": "1.5px",
-    "$description": "Bordes y separadores"
-  },
-  "espacio": {
-    "1": {
-      "$type": "dimension",
-      "$value": "4px"
-    },
-    "2": {
-      "$type": "dimension",
-      "$value": "8px"
-    },
-    "3": {
-      "$type": "dimension",
-      "$value": "12px"
-    },
-    "4": {
-      "$type": "dimension",
-      "$value": "16px"
-    },
-    "5": {
-      "$type": "dimension",
-      "$value": "20px"
-    },
-    "6": {
-      "$type": "dimension",
-      "$value": "24px"
-    },
-    "8": {
-      "$type": "dimension",
-      "$value": "32px"
-    },
-    "10": {
-      "$type": "dimension",
-      "$value": "40px"
-    },
-    "12": {
-      "$type": "dimension",
-      "$value": "48px"
-    },
-    "16": {
-      "$type": "dimension",
-      "$value": "64px"
-    },
-    "20": {
-      "$type": "dimension",
-      "$value": "80px"
-    },
-    "24": {
-      "$type": "dimension",
-      "$value": "96px"
-    }
-  }
+    "usage": "Menús, popovers y modales."
+   }
+  ]
+ },
+ "logo": {
+  "note": "Tamaños mínimos del logo medidos sobre el dibujo, sin contar el área de respeto. Impresión: horizontal 25 mm, vertical 15 mm, isotipo 8 mm de alto.",
+  "tokens": [
+   {
+    "name": "logo-min-horizontal",
+    "value": "96px",
+    "usage": "Ancho mínimo del logo horizontal en pantalla."
+   },
+   {
+    "name": "logo-min-vertical",
+    "value": "56px",
+    "usage": "Ancho mínimo del logo vertical en pantalla."
+   },
+   {
+    "name": "logo-min-isotipo",
+    "value": "24px",
+    "usage": "Alto mínimo del isotipo en pantalla. Única excepción: favicon de 16px."
+   }
+  ]
+ }
 }
