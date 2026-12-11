@@ -99,11 +99,33 @@ async function manejarContacto(req) {
   }
 }
 
+// --- Configuración de Firebase ------------------------------------------------
+// Sale de .env (Bun lo carga solo) para que las llaves no vivan en el repo.
+// Ojo: el navegador la recibe igual; protegerla es tarea de las restricciones de la key.
+function firebaseConfig() {
+  const e = process.env;
+  const config = e.FIREBASE_API_KEY
+    ? {
+        apiKey: e.FIREBASE_API_KEY,
+        authDomain: e.FIREBASE_AUTH_DOMAIN,
+        projectId: e.FIREBASE_PROJECT_ID,
+        storageBucket: e.FIREBASE_STORAGE_BUCKET,
+        messagingSenderId: e.FIREBASE_MESSAGING_SENDER_ID,
+        appId: e.FIREBASE_APP_ID,
+        measurementId: e.FIREBASE_MEASUREMENT_ID,
+      }
+    : null;
+  return new Response(`export default ${JSON.stringify(config)};\n`, {
+    headers: { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'no-store' },
+  });
+}
+
 const server = Bun.serve({
   port: PORT,
   async fetch(req) {
     const url = new URL(req.url);
     if (url.pathname === '/api/contacto') return manejarContacto(req);
+    if (url.pathname === '/js/firebase-config.js') return firebaseConfig();
     let pathname = decodeURIComponent(url.pathname);
     if (pathname === '/') pathname = '/index.html';
     else if (!/\.[a-z0-9]+$/i.test(pathname)) pathname = pathname.replace(/\/$/, '') + '/index.html';
