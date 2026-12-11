@@ -6,6 +6,8 @@
   "type": "module",
   "scripts": {
     "dev": "bun run server.js",
-    "start": "bun run server.js"
+    "start": "bun run server.js",
+    "build": "bun build.js",
+    "deploy": "firebase deploy --only hosting"
   }
 }
